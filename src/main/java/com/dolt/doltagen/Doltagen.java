@@ -1,7 +1,7 @@
 package com.dolt.doltagen;
 
+import com.dolt.doltagen.core.registry.DoltCriteriaTriggers;
 import com.dolt.doltagen.data.DoltAdvancements;
-import com.dolt.doltagen.data.DoltLootTables;
 import com.dolt.doltagen.data.DoltRecipes;
 import com.dolt.doltagen.data.client.DoltLangs;
 import com.dolt.doltagen.data.client.DoltResourceRemolder;
@@ -31,6 +31,8 @@ public class Doltagen {
     public Doltagen(IEventBus bus, ModContainer modContainer) {
         bus.addListener(this::commonSetup);
         bus.addListener(this::dataSetup);
+
+        DoltCriteriaTriggers.TRIGGERS.register(bus);
     }
 
     public static ResourceLocation rl(String path) {

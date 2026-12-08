@@ -1,13 +1,20 @@
 package com.dolt.doltagen.data;
 
 import com.dolt.doltagen.Doltagen;
+import com.dolt.doltagen.advancements.BreakBlockTrigger;
 import com.dolt.doltagen.utils.Consts;
+import com.jcraft.jorbis.Block;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -28,11 +35,11 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
     }
 
     public record AdvancementKey(String category, String name) {
-        public Advancement.Builder goal(ResourceLocation parent, Supplier<Item> icon) {
+        public Advancement.Builder goal(ResourceLocation parent, ItemLike icon) {
             return createAdvancement(name, category, parent, icon, AdvancementType.TASK, true, true, false, 0);
         }
 
-        public Advancement.Builder challenge(ResourceLocation parent, Supplier<Item> icon) {
+        public Advancement.Builder challenge(ResourceLocation parent, ItemLike icon) {
             return createAdvancement(name, category, parent, icon, AdvancementType.CHALLENGE, true, true, false, 100);
         }
 
@@ -43,9 +50,20 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
         public String str() {
             return category + "/" + name;
         }
+
+        private Advancement.Builder root(ItemLike icon, ResourceLocation background) {
+            return Advancement.Builder.advancement().display(icon.asItem(),
+                    Doltagen.translatable("advancements.%s." + category + "." + name + ".title"),
+                    Doltagen.translatable("advancements.%s." + category + "." + name + ".description"),
+                    background, AdvancementType.TASK, false, false, false);
+        }
     }
 
     public static final AdvancementKey KILL_SEAHORSE_JOCKEY = new AdvancementKey("adventure", "kill_seahorse_jockey");
+
+    public static final AdvancementKey MINING_ROOT = new AdvancementKey("mining", "root");
+    public static final AdvancementKey MINE_TIN = new AdvancementKey("mining", "mine_tin");
+
 
     @Override
     public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer, ExistingFileHelper existingFileHelper) {
@@ -53,6 +71,13 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
                 .addCriterion("kill_john_jockey", KilledTrigger.TriggerInstance.playerKilledEntity(
                         Optional.of(reqRider(reqType(begin(), EntityType.DROWNED), Consts.SEAHORSE).build()),
                         Optional.empty())).save(consumer, KILL_SEAHORSE_JOCKEY.str());
+
+        MINING_ROOT.root(() -> Items.STONE_PICKAXE, Consts.MINECRAFT.rl("textures/block/deepslate.png"))
+                .addCriterion("have_pickaxe", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STONE_PICKAXE))
+                .save(consumer, MINING_ROOT.str());
+        MINE_TIN.goal(MINING_ROOT.loc(), CCBlocks.TIN_ORE)
+                .addCriterion("mine_tin_ore", BreakBlockTrigger.TriggerInstance.breakBlock(CCBlocks.TIN_ORE.get()))
+                .save(consumer, MINE_TIN.str());
     }
 
     private static String adventure(String name) {
@@ -96,9 +121,9 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
     }
 
 
-    private static Advancement.Builder createAdvancement(String name, String category, ResourceLocation parent, Supplier<Item> icon, AdvancementType frame, boolean showToast, boolean announceToChat, boolean hidden, int xpLevel) {
+    private static Advancement.Builder createAdvancement(String name, String category, ResourceLocation parent, ItemLike icon, AdvancementType frame, boolean showToast, boolean announceToChat, boolean hidden, int xpLevel) {
         AdvancementRewards rewards = xpLevel != 0 ? AdvancementRewards.Builder.experience(xpLevel).build() : AdvancementRewards.EMPTY;
-        return Advancement.Builder.advancement().parent(Advancement.Builder.advancement().build(parent)).display(icon.get(),
+        return Advancement.Builder.advancement().parent(Advancement.Builder.advancement().build(parent)).display(icon.asItem(),
                 Doltagen.translatable("advancements.%s." + category + "." + name + ".title"),
                 Doltagen.translatable("advancements.%s." + category + "." + name + ".description"),
                 null, frame, showToast, announceToChat, hidden).rewards(rewards);
