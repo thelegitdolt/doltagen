@@ -12,6 +12,7 @@ import net.minecraft.advancements.critereon.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -87,7 +88,7 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
 
         SLABRAVE.goal(Consts.ENVIRONMENTAL.rl("husbandry/backpack_slabfish"), Consts.MUSIC_DISC_SLABRAVE.item())
                 .addCriterion("start_slabrave", PlayerInteractTrigger.
-                        TriggerInstance.itemUsedOnEntity(ItemPredicate.Builder.item().of(Consts.MUSIC_DISC_SLABRAVE.item()),
+                        TriggerInstance.itemUsedOnEntity(ItemPredicate.Builder.item().of(ItemTags.CREEPER_DROP_MUSIC_DISCS),
                         entityHasCond(reqType(begin(), Consts.SLABFISH.entity())))).save(consumer, SLABRAVE.str());
 
     }
