@@ -2,21 +2,17 @@ package com.dolt.doltagen.data;
 
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.advancements.BreakBlockTrigger;
+import com.dolt.doltagen.utils.AdvancementKey;
 import com.dolt.doltagen.utils.Consts;
-import com.jcraft.jorbis.Block;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
-import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import galena.oreganized.electrum.index.ElectrumItems;
-import net.minecraft.advancements.*;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.critereon.*;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -29,36 +25,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
 
 public class DoltAdvancements implements AdvancementProvider.AdvancementGenerator {
     public static AdvancementProvider create(GatherDataEvent event, CompletableFuture<HolderLookup.Provider> lookup) {
         return new AdvancementProvider(event.getGenerator().getPackOutput(), lookup, event.getExistingFileHelper(), List.of(new DoltAdvancements()));
-    }
-
-    public record AdvancementKey(String category, String name) {
-        public Advancement.Builder goal(ResourceLocation parent, ItemLike icon) {
-            return createAdvancement(name, category, parent, icon, AdvancementType.TASK, true, true, false, 0);
-        }
-
-        public Advancement.Builder challenge(ResourceLocation parent, ItemLike icon) {
-            return createAdvancement(name, category, parent, icon, AdvancementType.CHALLENGE, true, true, false, 100);
-        }
-
-        public ResourceLocation loc() {
-            return Doltagen.rl(category + "/" + name);
-        }
-
-        public String str() {
-            return loc().toString();
-        }
-
-        private Advancement.Builder root(ItemLike icon, ResourceLocation background) {
-            return Advancement.Builder.advancement().display(icon.asItem(),
-                    Doltagen.translatable("advancements.%s." + category + "." + name + ".title"),
-                    Doltagen.translatable("advancements.%s." + category + "." + name + ".description"),
-                    background, AdvancementType.TASK, false, false, false);
-        }
     }
 
     public static final AdvancementKey KILL_SEAHORSE_JOCKEY = new AdvancementKey("adventure", "kill_seahorse_jockey");
@@ -75,6 +45,10 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
                 .addCriterion("kill_john_jockey", KilledTrigger.TriggerInstance.playerKilledEntity(
                         Optional.of(reqRider(reqType(begin(), EntityType.DROWNED), Consts.SEAHORSE).build()),
                         Optional.empty())).save(consumer, KILL_SEAHORSE_JOCKEY.str());
+        SLABRAVE.goal(Consts.ENVIRONMENTAL.rl("husbandry/backpack_slabfish"), Consts.MUSIC_DISC_SLABRAVE.item())
+                .addCriterion("start_slabrave", PlayerInteractTrigger.
+                        TriggerInstance.itemUsedOnEntity(ItemPredicate.Builder.item().of(ItemTags.CREEPER_DROP_MUSIC_DISCS),
+                                entityHasCond(reqType(begin(), Consts.SLABFISH.entity())))).save(consumer, SLABRAVE.str());
 
         MINING_ROOT.root(() -> Items.STONE_PICKAXE, Consts.MINECRAFT.rl("textures/block/deepslate.png"))
                 .addCriterion("have_pickaxe", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STONE_PICKAXE))
@@ -85,11 +59,6 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
         OBTAIN_ELECTRUM.goal(MINING_ROOT.loc(), ElectrumItems.ELECTRUM_INGOT)
                 .addCriterion("have_electrum", InventoryChangeTrigger.TriggerInstance.hasItems(ElectrumItems.ELECTRUM_INGOT))
                 .save(consumer, OBTAIN_ELECTRUM.str());
-
-        SLABRAVE.goal(Consts.ENVIRONMENTAL.rl("husbandry/backpack_slabfish"), Consts.MUSIC_DISC_SLABRAVE.item())
-                .addCriterion("start_slabrave", PlayerInteractTrigger.
-                        TriggerInstance.itemUsedOnEntity(ItemPredicate.Builder.item().of(ItemTags.CREEPER_DROP_MUSIC_DISCS),
-                        entityHasCond(reqType(begin(), Consts.SLABFISH.entity())))).save(consumer, SLABRAVE.str());
 
     }
 
@@ -131,15 +100,6 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
 
     private static EntityPredicate.Builder reqType(EntityPredicate.Builder predicate, EntityType<?> entity) {
         return predicate.entityType(EntityTypePredicate.of(entity));
-    }
-
-
-    private static Advancement.Builder createAdvancement(String name, String category, ResourceLocation parent, ItemLike icon, AdvancementType frame, boolean showToast, boolean announceToChat, boolean hidden, int xpLevel) {
-        AdvancementRewards rewards = xpLevel != 0 ? AdvancementRewards.Builder.experience(xpLevel).build() : AdvancementRewards.EMPTY;
-        return Advancement.Builder.advancement().parent(Advancement.Builder.advancement().build(parent)).display(icon.asItem(),
-                Doltagen.translatable("advancements.%s." + category + "." + name + ".title"),
-                Doltagen.translatable("advancements.%s." + category + "." + name + ".description"),
-                null, frame, showToast, announceToChat, hidden).rewards(rewards);
     }
 
     private static Optional<ContextAwarePredicate> pred(LootItemCondition... conditions) {

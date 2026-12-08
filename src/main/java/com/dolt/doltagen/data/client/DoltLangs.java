@@ -2,6 +2,7 @@ package com.dolt.doltagen.data.client;
 
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.data.DoltAdvancements;
+import com.dolt.doltagen.utils.AdvancementKey;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
@@ -15,13 +16,12 @@ public class DoltLangs extends LanguageProvider {
         advancement(DoltAdvancements.KILL_SEAHORSE_JOCKEY, "Water Horse Adventure", "Slay an elusive Seahorse Jockey");
         advancement(DoltAdvancements.SLABRAVE, "Slabrave", "Feed a music disc to a Slabfish to start a Slabrave");
 
-
         advancement(DoltAdvancements.MINING_ROOT, "Mining", "Beneath there are caverns... and chasms");
         advancement(DoltAdvancements.MINE_TIN, "Fascinating Natural Phenomena", "Excavate an oddly shaped vein of tin ore. Could it be pointing to something...?");
         advancement(DoltAdvancements.OBTAIN_ELECTRUM, "Electrumdynamix", "Infuse molten metal with the power of speed to create an electrum ingot");
     }
 
-    private void advancement(DoltAdvancements.AdvancementKey key, String title, String desc) {
+    private void advancement(AdvancementKey key, String title, String desc) {
         this.add("advancements.%s.%s.%s.title".formatted(Doltagen.MOD_ID, key.category(), key.name()), title);
         this.add("advancements.%s.%s.%s.description".formatted(Doltagen.MOD_ID, key.category(), key.name()), desc);
     }
