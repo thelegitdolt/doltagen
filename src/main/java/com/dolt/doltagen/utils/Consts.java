@@ -19,10 +19,14 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 public class Consts {
     public static final ModId MINECRAFT = new ModId("minecraft");
+    public static final ModId ENVIRONMENTAL = new ModId("spawn");
     public static final ModId SPAWN = new ModId("spawn");
 
     public static final ModResource SEAHORSE_BUCKET = SPAWN.registrableItem("seahorse_bucket");
     public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");
+
+    public static final ModResource SLABFISH = ENVIRONMENTAL.registrableEntity("slabfish");
+    public static final ModResource MUSIC_DISC_SLABRAVE = ENVIRONMENTAL.registrableItem("music_disc_slabrave");
 
     public record ModId(String id) {
         public boolean loaded() {

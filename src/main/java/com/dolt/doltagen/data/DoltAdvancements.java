@@ -65,6 +65,7 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
     public static final AdvancementKey MINING_ROOT = new AdvancementKey("mining", "root");
     public static final AdvancementKey MINE_TIN = new AdvancementKey("mining", "mine_tin");
     public static final AdvancementKey OBTAIN_ELECTRUM = new AdvancementKey("mining", "obtain_electrum");
+    public static final AdvancementKey SLABRAVE = new AdvancementKey("husbandry", "slabrave");
 
 
     @Override
@@ -83,6 +84,12 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
         OBTAIN_ELECTRUM.goal(MINING_ROOT.loc(), ElectrumItems.ELECTRUM_INGOT)
                 .addCriterion("have_electrum", InventoryChangeTrigger.TriggerInstance.hasItems(ElectrumItems.ELECTRUM_INGOT))
                 .save(consumer, OBTAIN_ELECTRUM.str());
+
+        SLABRAVE.goal(Consts.ENVIRONMENTAL.rl("husbandry/backpack_slabfish"), Consts.MUSIC_DISC_SLABRAVE.item())
+                .addCriterion("start_slabrave", PlayerInteractTrigger.
+                        TriggerInstance.itemUsedOnEntity(ItemPredicate.Builder.item().of(Consts.MUSIC_DISC_SLABRAVE.item()),
+                        entityHasCond(reqType(begin(), Consts.SLABFISH.entity())))).save(consumer, SLABRAVE.str());
+
     }
 
     private static String adventure(String name) {
@@ -101,8 +108,8 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
         return Doltagen.rl("nether/" + name).toString();
     }
 
-    private static LootItemCondition entityHasCond(EntityPredicate.Builder predicate) {
-        return LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, predicate).build();
+    private static Optional<ContextAwarePredicate> entityHasCond(EntityPredicate.Builder predicate) {
+        return Optional.of(ContextAwarePredicate.create(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, predicate).build()));
     }
 
     private static EntityPredicate.Builder begin() {

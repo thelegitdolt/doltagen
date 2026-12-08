@@ -1,0 +1,40 @@
+{
+  "parent": "spawn:husbandry/backpack_slabfish",
+  "criteria": {
+    "start_slabrave": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "spawn:slabfish"
+            }
+          }
+        ],
+        "item": {
+          "items": "spawn:music_disc_slabrave"
+        }
+      },
+      "trigger": "minecraft:player_interacted_with_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.doltagen.husbandry.slabrave.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spawn:music_disc_slabrave"
+    },
+    "title": {
+      "translate": "advancements.doltagen.husbandry.slabrave.title"
+    }
+  },
+  "requirements": [
+    [
+      "start_slabrave"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

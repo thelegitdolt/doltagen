@@ -13,6 +13,8 @@ public class DoltLangs extends LanguageProvider {
     @Override
     protected void addTranslations() {
         advancement(DoltAdvancements.KILL_SEAHORSE_JOCKEY, "Water Horse Adventure", "Slay an elusive Seahorse Jockey");
+        advancement(DoltAdvancements.SLABRAVE, "Slabrave", "Feed a music disc to a Slabfish to start a Slabrave");
+
 
         advancement(DoltAdvancements.MINING_ROOT, "Mining", "Beneath there are caverns... and chasms");
         advancement(DoltAdvancements.MINE_TIN, "Fascinating Natural Phenomena", "Excavate an oddly shaped vein of tin ore. Could it be pointing to something...?");
