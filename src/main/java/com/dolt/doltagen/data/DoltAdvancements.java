@@ -44,11 +44,11 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
         }
 
         public ResourceLocation loc() {
-            return Doltagen.rl(str());
+            return Doltagen.rl(category + "/" + name);
         }
 
         public String str() {
-            return category + "/" + name;
+            return loc().toString();
         }
 
         private Advancement.Builder root(ItemLike icon, ResourceLocation background) {

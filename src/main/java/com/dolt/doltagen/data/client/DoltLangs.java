@@ -13,10 +13,13 @@ public class DoltLangs extends LanguageProvider {
     @Override
     protected void addTranslations() {
         advancement(DoltAdvancements.KILL_SEAHORSE_JOCKEY, "Water Horse Adventure", "Slay an elusive Seahorse Jockey");
+
+        advancement(DoltAdvancements.MINING_ROOT, "Mining", "Beneath there are caverns... and chasms");
+        advancement(DoltAdvancements.MINE_TIN, "Fascinating Natural Phenomena", "Excavate an oddly shaped vein of tin ore. Could it be pointing to something...?");
     }
 
     private void advancement(DoltAdvancements.AdvancementKey key, String title, String desc) {
         this.add("advancements.%s.%s.%s.title".formatted(Doltagen.MOD_ID, key.category(), key.name()), title);
-        this.add("advancements.%s.%s.%s.desc".formatted(Doltagen.MOD_ID, key.category(), key.name()), desc);
+        this.add("advancements.%s.%s.%s.description".formatted(Doltagen.MOD_ID, key.category(), key.name()), desc);
     }
 }
