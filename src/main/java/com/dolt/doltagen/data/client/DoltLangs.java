@@ -16,6 +16,7 @@ public class DoltLangs extends LanguageProvider {
 
         advancement(DoltAdvancements.MINING_ROOT, "Mining", "Beneath there are caverns... and chasms");
         advancement(DoltAdvancements.MINE_TIN, "Fascinating Natural Phenomena", "Excavate an oddly shaped vein of tin ore. Could it be pointing to something...?");
+        advancement(DoltAdvancements.OBTAIN_ELECTRUM, "Electrumdynamix", "Infuse molten metal with the power of speed to create an electrum ingot");
     }
 
     private void advancement(DoltAdvancements.AdvancementKey key, String title, String desc) {

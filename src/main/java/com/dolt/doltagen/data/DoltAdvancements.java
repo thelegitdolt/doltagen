@@ -6,6 +6,7 @@ import com.dolt.doltagen.utils.Consts;
 import com.jcraft.jorbis.Block;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
+import galena.oreganized.electrum.index.ElectrumItems;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.client.Minecraft;
@@ -63,6 +64,7 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
 
     public static final AdvancementKey MINING_ROOT = new AdvancementKey("mining", "root");
     public static final AdvancementKey MINE_TIN = new AdvancementKey("mining", "mine_tin");
+    public static final AdvancementKey OBTAIN_ELECTRUM = new AdvancementKey("mining", "obtain_electrum");
 
 
     @Override
@@ -78,6 +80,9 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
         MINE_TIN.goal(MINING_ROOT.loc(), CCBlocks.TIN_ORE)
                 .addCriterion("mine_tin_ore", BreakBlockTrigger.TriggerInstance.breakBlock(CCBlocks.TIN_ORE.get()))
                 .save(consumer, MINE_TIN.str());
+        OBTAIN_ELECTRUM.goal(MINING_ROOT.loc(), ElectrumItems.ELECTRUM_INGOT)
+                .addCriterion("have_electrum", InventoryChangeTrigger.TriggerInstance.hasItems(ElectrumItems.ELECTRUM_INGOT))
+                .save(consumer, OBTAIN_ELECTRUM.str());
     }
 
     private static String adventure(String name) {
