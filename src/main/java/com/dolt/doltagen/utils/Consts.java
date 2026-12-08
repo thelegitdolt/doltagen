@@ -1,0 +1,115 @@
+package com.dolt.doltagen.utils;
+
+import com.dolt.doltagen.data.DummyItemsRegistry;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+
+public class Consts {
+    public static final ModId MINECRAFT = new ModId("minecraft");
+    public static final ModId SPAWN = new ModId("spawn");
+
+    public static final ModResource SEAHORSE_BUCKET = SPAWN.registrableItem("seahorse_bucket");
+    public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");
+
+    public record ModId(String id) {
+        public boolean loaded() {
+            return ModList.get().isLoaded(id);
+        }
+
+        public ResourceLocation rl(String path) {
+            return ResourceLocation.fromNamespaceAndPath(id, path);
+        }
+
+        public MutableComponent translatable(String path) {
+            return Component.translatable(path.formatted(id));
+        }
+
+        public ModLoadedCondition requiresLoaded() {
+            return new ModLoadedCondition(id);
+        }
+
+        public ModResource resource(String path) {
+            return new ModResource(rl(path));
+        }
+
+        public ModResource registrableBlock(String path) {
+            ModResource resource = resource(path);
+            DummyItemsRegistry.DUMMY_BLOCKS.add(resource);
+            return resource;
+        }
+
+        public ModResource registrableItem(String path) {
+            ModResource resource = resource(path);
+            DummyItemsRegistry.DUMMY_ITEMS.add(resource);
+            return resource;
+        }
+
+        public ModResource registrableEntity(String path) {
+            ModResource resource = resource(path);
+            DummyItemsRegistry.DUMMY_ENTITIES.add(resource);
+            return resource;
+        }
+    }
+
+    public record ModResource(ResourceLocation loc) {
+        public boolean exists() {
+            return ModList.get().isLoaded(loc.getNamespace());
+        }
+
+        public Item item() {
+            return RegUtil.item(loc);
+        }
+
+        public Block block() {
+            return RegUtil.block(loc);
+        }
+
+        public EntityType<?> entity() {
+            return RegUtil.entity(loc);
+        }
+
+        public Holder<Item> itemHolder() {
+            return RegUtil.itemHolder(loc);
+        }
+
+        public Holder<Block> blockHolder() {
+            return RegUtil.blockHolder(loc);
+        }
+
+        public <V> V as(Registry<V> register) {
+            return register.get(loc);
+        }
+
+        public boolean is(Entity entity) {
+            if (!exists()) return false;
+            return RegUtil.entityId(entity.getType()).equals(loc());
+        }
+
+        public boolean is(ItemStack stack) {
+            if (!exists()) return false;
+            Item item = item();
+            if (item == null) return false;
+            return stack.is(item);
+        }
+
+        public boolean is(BlockState state) {
+            if (!exists()) return false;
+            Block block = block();
+            if (block == null) return false;
+            return state.is(block());
+        }
+    }
+}

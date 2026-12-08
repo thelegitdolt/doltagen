@@ -1,0 +1,124 @@
+package com.dolt.doltagen.data;
+
+import com.dolt.doltagen.Doltagen;
+import com.dolt.doltagen.utils.Consts;
+import net.minecraft.advancements.*;
+import net.minecraft.advancements.critereon.*;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.neoforged.neoforge.common.data.AdvancementProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
+public class DoltAdvancements implements AdvancementProvider.AdvancementGenerator {
+    public static AdvancementProvider create(GatherDataEvent event, CompletableFuture<HolderLookup.Provider> lookup) {
+        return new AdvancementProvider(event.getGenerator().getPackOutput(), lookup, event.getExistingFileHelper(), List.of(new DoltAdvancements()));
+    }
+
+    public record AdvancementKey(String category, String name) {
+        public Advancement.Builder goal(ResourceLocation parent, Supplier<Item> icon) {
+            return createAdvancement(name, category, parent, icon, AdvancementType.TASK, true, true, false, 0);
+        }
+
+        public Advancement.Builder challenge(ResourceLocation parent, Supplier<Item> icon) {
+            return createAdvancement(name, category, parent, icon, AdvancementType.CHALLENGE, true, true, false, 100);
+        }
+
+        public ResourceLocation loc() {
+            return Doltagen.rl(str());
+        }
+
+        public String str() {
+            return category + "/" + name;
+        }
+    }
+
+    public static final AdvancementKey KILL_SEAHORSE_JOCKEY = new AdvancementKey("adventure", "kill_seahorse_jockey");
+
+    @Override
+    public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer, ExistingFileHelper existingFileHelper) {
+        KILL_SEAHORSE_JOCKEY.goal(Consts.MINECRAFT.rl("adventure/root"), Consts.SEAHORSE_BUCKET::item)
+                .addCriterion("kill_john_jockey", KilledTrigger.TriggerInstance.playerKilledEntity(
+                        Optional.of(reqRider(reqType(begin(), EntityType.DROWNED), Consts.SEAHORSE).build()),
+                        Optional.empty())).save(consumer, KILL_SEAHORSE_JOCKEY.str());
+    }
+
+    private static String adventure(String name) {
+        return Doltagen.rl("adventure/" + name).toString();
+    }
+
+    private static String other(String name) {
+        return Doltagen.rl("other/" + name).toString();
+    }
+
+    private static String husbandry(String name) {
+        return Doltagen.rl("husbandry/" + name).toString();
+    }
+
+    private static String nether(String name) {
+        return Doltagen.rl("nether/" + name).toString();
+    }
+
+    private static LootItemCondition entityHasCond(EntityPredicate.Builder predicate) {
+        return LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, predicate).build();
+    }
+
+    private static EntityPredicate.Builder begin() {
+        return EntityPredicate.Builder.entity();
+    }
+
+    private static EntityPredicate.Builder reqRider(EntityPredicate.Builder predicate, EntityType<?> entityType) {
+        return predicate.vehicle(reqType(begin(), entityType));
+    }
+
+    private static EntityPredicate.Builder reqRider(EntityPredicate.Builder predicate, Consts.ModResource resource) {
+        return predicate.vehicle(reqType(begin(), resource));
+    }
+
+    private static EntityPredicate.Builder reqType(EntityPredicate.Builder predicate, Consts.ModResource resource) {
+        return predicate.entityType(EntityTypePredicate.of(resource.entity()));
+    }
+
+    private static EntityPredicate.Builder reqType(EntityPredicate.Builder predicate, EntityType<?> entity) {
+        return predicate.entityType(EntityTypePredicate.of(entity));
+    }
+
+
+    private static Advancement.Builder createAdvancement(String name, String category, ResourceLocation parent, Supplier<Item> icon, AdvancementType frame, boolean showToast, boolean announceToChat, boolean hidden, int xpLevel) {
+        AdvancementRewards rewards = xpLevel != 0 ? AdvancementRewards.Builder.experience(xpLevel).build() : AdvancementRewards.EMPTY;
+        return Advancement.Builder.advancement().parent(Advancement.Builder.advancement().build(parent)).display(icon.get(),
+                Doltagen.translatable("advancements.%s." + category + "." + name + ".title"),
+                Doltagen.translatable("advancements.%s." + category + "." + name + ".description"),
+                null, frame, showToast, announceToChat, hidden).rewards(rewards);
+    }
+
+    private static Optional<ContextAwarePredicate> pred(LootItemCondition... conditions) {
+        return Optional.of(ContextAwarePredicate.create(conditions));
+    }
+
+    private static LootItemCondition reqHoldingItem(Item item) {
+        return new AnyOfCondition.Builder(
+                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS,
+                        EntityPredicate.Builder.entity().equipment(
+                                new EntityEquipmentPredicate.Builder().mainhand(ItemPredicate.Builder.item().of(item)))
+                                .build()),
+                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS,
+                        EntityPredicate.Builder.entity().equipment(
+                                        new EntityEquipmentPredicate.Builder().offhand(ItemPredicate.Builder.item().of(item)))
+                                .build())
+        ).build();
+
+    }
+}
