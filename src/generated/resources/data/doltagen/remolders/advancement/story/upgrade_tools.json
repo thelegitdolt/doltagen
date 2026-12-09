@@ -37,7 +37,7 @@
       "type": "replace",
       "target": "$display[\"description\"]",
       "value": {
-        "translate": "advancements.remolded.minecraft.story.upgrade_tools.description"
+        "translate": "advancements.doltagen.remolded.minecraft.story.upgrade_tools.description"
       }
     }
   ],
