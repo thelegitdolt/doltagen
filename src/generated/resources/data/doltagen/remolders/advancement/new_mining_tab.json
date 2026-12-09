@@ -8,11 +8,11 @@
   "selector": {
     "type": "names",
     "config": [
-      "minecraft:nether/obtain_ancient_debris",
-      "species:species/v1/break_limpet",
       "caverns_and_chasms:adventure/smelt_copper",
       "oreganized:story/lead_to_dust",
-      "caverns_and_chasms:adventure/copy_music_disc"
+      "caverns_and_chasms:adventure/copy_music_disc",
+      "minecraft:nether/obtain_ancient_debris",
+      "species:species/v1/break_limpet"
     ]
   }
 }

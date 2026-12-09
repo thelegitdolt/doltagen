@@ -33,11 +33,17 @@ public class DoltRemolders extends RemolderProvider {
     public static final AdvancementKey MINE_STONE = Consts.MINECRAFT.advancement("story", "mine_stone");
     public static final AdvancementKey KILL_MOB_NEAR_SCULK_CATALYST = Consts.MINECRAFT.advancement("adventure", "kill_mob_near_sculk_catalyst");
 
+    public static final AdvancementKey BACKPACK_SLABFISH = Consts.ENVIRONMENTAL.advancement("husbandry", "backpack_slabfish");
+    public static final AdvancementKey TAME_ALL_SLABFISH = Consts.ENVIRONMENTAL.advancement("husbandry", "tame_all_slabfish");
+
+
     public void registerAdvancementRemolders(HolderLookup.Provider provider) {
         var mining = AdvancementRemolders.replaceParent(DoltAdvancements.MINING_ROOT.loc());
         var tin = AdvancementRemolders.replaceParent(DoltAdvancements.MINE_TIN.loc());
         var lead = AdvancementRemolders.replaceParent(LEAD_TO_DUST.loc());
         var electrum = AdvancementRemolders.replaceParent(DoltAdvancements.OBTAIN_ELECTRUM.loc());
+        var backpackSlabfish = AdvancementRemolders.replaceParent(BACKPACK_SLABFISH.loc());
+
 
         this.advancement("new_mining_tab",
                 Consts.CAVERNS_AND_CHASMS.rl("adventure/smelt_copper"),
@@ -51,6 +57,8 @@ public class DoltRemolders extends RemolderProvider {
         this.advancement("lead_stuff", DoltStringUtil.strings(str -> Consts.OREGANIZED.rl("story/" + str),"like_the_romans", "melting_point")).remolder(lead);
 
         this.advancement("electrum_stuff", TERMINAL_VELOCITY.loc(), ELECTRUM_GEAR.loc()).remolder(electrum);
+        this.advancement("electrum_stuff", TERMINAL_VELOCITY.loc(), ELECTRUM_GEAR.loc()).remolder(electrum);
+        this.advancement("tame_all_slabfish", TAME_ALL_SLABFISH.loc()).remolder(backpackSlabfish);
 
         this.changeDesc(UPGRADE_TOOLS);
         this.changeTitleDesc(MINE_STONE);
