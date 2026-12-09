@@ -48,5 +48,5 @@
       }
     }
   ],
-  "selector": "minecraft:story/mine_stone"
+  "selector": "minecraft:advancement/story/mine_stone"
 }

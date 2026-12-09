@@ -39,14 +39,7 @@
       "value": {
         "translate": "advancements.doltagen.remolded.oreganized.story.electrum_gear.title"
       }
-    },
-    {
-      "type": "replace",
-      "target": "$display[\"description\"]",
-      "value": {
-        "translate": "advancements.doltagen.remolded.oreganized.story.electrum_gear.description"
-      }
     }
   ],
-  "selector": "oreganized:story/electrum_gear"
+  "selector": "oreganized:advancement/story/electrum_gear"
 }

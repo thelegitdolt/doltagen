@@ -4,7 +4,6 @@ import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.utils.AdvancementKey;
 import com.dolt.doltagen.utils.Consts;
 import com.dolt.doltagen.utils.DoltStringUtil;
-import com.teamabnormals.blueprint.common.remolder.Remolder;
 import com.teamabnormals.blueprint.common.remolder.data.RemolderProvider;
 import com.teamabnormals.blueprint.common.remolder.util.AdvancementRemolders;
 import com.teamabnormals.blueprint.core.util.modification.selection.selectors.NamesResourceSelector;
@@ -54,15 +53,15 @@ public class DoltRemolders extends RemolderProvider {
         ).remolder(mining);
 
         this.advancement("tin_stuff", Consts.CAVERNS_AND_CHASMS.rl("adventure/find_monolith")).remolder(tin);
-        this.advancement("lead_stuff", DoltStringUtil.strings(str -> Consts.OREGANIZED.rl("story/" + str),"like_the_romans", "melting_point")).remolder(lead);
+        this.advancement("lead_stuff", DoltStringUtil.strings(str -> Consts.OREGANIZED.rl("advancement/story/" + str),"like_the_romans", "melting_point")).remolder(lead);
 
-        this.advancement("electrum_stuff", TERMINAL_VELOCITY.loc(), ELECTRUM_GEAR.loc()).remolder(electrum);
-        this.advancement("electrum_stuff", TERMINAL_VELOCITY.loc(), ELECTRUM_GEAR.loc()).remolder(electrum);
-        this.advancement("tame_all_slabfish", TAME_ALL_SLABFISH.loc()).remolder(backpackSlabfish);
+        this.advancement("electrum_stuff", TERMINAL_VELOCITY.realPath(), ELECTRUM_GEAR.realPath()).remolder(electrum);
+        this.advancement("electrum_stuff", TERMINAL_VELOCITY.realPath(), ELECTRUM_GEAR.realPath()).remolder(electrum);
+        this.advancement("tame_all_slabfish", TAME_ALL_SLABFISH.realPath()).remolder(backpackSlabfish);
 
         this.changeDesc(UPGRADE_TOOLS);
         this.changeTitleDesc(MINE_STONE);
-        this.changeTitleDesc(ELECTRUM_GEAR);
+        this.changeTitle(ELECTRUM_GEAR);
         this.changeFrame(KILL_MOB_NEAR_SCULK_CATALYST, AdvancementType.GOAL);
     }
 
@@ -79,23 +78,23 @@ public class DoltRemolders extends RemolderProvider {
         var changer = AdvancementRemolders.remoldDisplayInfo()
                 .description(Component.translatable("advancements.doltagen.remolded.%s.%s.%s.description".formatted(key.modid().id(), key.category(), key.name())))
                 .title(Component.translatable("advancements.doltagen.remolded.%s.%s.%s.title".formatted(key.modid().id(), key.category(), key.name()))).build();
-        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.loc())).remolder(changer);
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.realPath())).remolder(changer);
     }
 
     private void changeDesc(AdvancementKey key) {
         var descChanger = AdvancementRemolders.remoldDisplayInfo().description(Component
                 .translatable("advancements.doltagen.remolded.%s.%s.%s.description".formatted(key.modid().id(), key.category(), key.name()))).build();
-        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.loc())).remolder(descChanger);
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.realPath())).remolder(descChanger);
     }
 
     private void changeFrame(AdvancementKey key, AdvancementType newType) {
         var typeChanger = AdvancementRemolders.remoldDisplayInfo().type(newType).build();
-        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.loc())).remolder(typeChanger);
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.realPath())).remolder(typeChanger);
     }
 
     private void changeTitle(AdvancementKey key) {
         var nameChanger = AdvancementRemolders.remoldDisplayInfo().title(Component
                 .translatable("advancements.doltagen.remolded.%s.%s.%s.title".formatted(key.modid().id(), key.category(), key.name()))).build();
-        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.loc())).remolder(nameChanger);
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.realPath())).remolder(nameChanger);
     }
 }

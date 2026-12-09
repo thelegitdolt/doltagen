@@ -5,5 +5,5 @@
     "target": "parent",
     "value": "environmental:husbandry/backpack_slabfish"
   },
-  "selector": "environmental:husbandry/tame_all_slabfish"
+  "selector": "environmental:advancement/husbandry/tame_all_slabfish"
 }

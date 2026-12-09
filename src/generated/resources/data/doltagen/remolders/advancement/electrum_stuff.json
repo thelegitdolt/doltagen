@@ -8,8 +8,8 @@
   "selector": {
     "type": "names",
     "config": [
-      "oreganized:adventure/terminal_velocity",
-      "oreganized:story/electrum_gear"
+      "oreganized:advancement/adventure/terminal_velocity",
+      "oreganized:advancement/story/electrum_gear"
     ]
   }
 }

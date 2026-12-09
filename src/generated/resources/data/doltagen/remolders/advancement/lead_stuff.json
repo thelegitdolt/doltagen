@@ -8,8 +8,8 @@
   "selector": {
     "type": "names",
     "config": [
-      "oreganized:story/like_the_romans",
-      "oreganized:story/melting_point"
+      "oreganized:advancement/story/like_the_romans",
+      "oreganized:advancement/story/melting_point"
     ]
   }
 }

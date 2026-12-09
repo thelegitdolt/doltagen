@@ -24,6 +24,10 @@ public record AdvancementKey(Consts.ModId modid, String category, String name) {
         return modid.rl(category + "/" + name);
     }
 
+    public ResourceLocation realPath() {
+        return modid.rl("advancement/" + category + "/" + name);
+    }
+
     public String str() {
         return loc().toString();
     }

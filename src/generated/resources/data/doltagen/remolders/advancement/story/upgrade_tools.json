@@ -41,5 +41,5 @@
       }
     }
   ],
-  "selector": "minecraft:story/upgrade_tools"
+  "selector": "minecraft:advancement/story/upgrade_tools"
 }

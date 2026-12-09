@@ -39,5 +39,5 @@
       "value": "goal"
     }
   ],
-  "selector": "minecraft:adventure/kill_mob_near_sculk_catalyst"
+  "selector": "minecraft:advancement/adventure/kill_mob_near_sculk_catalyst"
 }
