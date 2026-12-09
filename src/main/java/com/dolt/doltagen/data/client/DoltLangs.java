@@ -28,11 +28,11 @@ public class DoltLangs extends LanguageProvider {
 
     private void remoldedAdv(AdvancementKey key, String title, String desc) {
         this.add("advancements.doltagen.remolded.%s.%s.%s.title".formatted(key.modid().id(), key.category(), key.name()), title);
-        this.add("advancements.doltagen.remolded.%s.%s.%s.desc".formatted(key.modid().id(), key.category(), key.name()), desc);
+        this.add("advancements.doltagen.remolded.%s.%s.%s.description".formatted(key.modid().id(), key.category(), key.name()), desc);
     }
 
     private void remoldedAdvDesc(AdvancementKey key, String desc) {
-        this.add("advancements.doltagen.remolded.%s.%s.%s.title".formatted(key.modid().id(), key.category(), key.name()), desc);
+        this.add("advancements.doltagen.remolded.%s.%s.%s.description".formatted(key.modid().id(), key.category(), key.name()), desc);
     }
 
     private void remoldedAdvTitle(AdvancementKey key, String title) {

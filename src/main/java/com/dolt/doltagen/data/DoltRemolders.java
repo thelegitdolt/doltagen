@@ -12,7 +12,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+import java.util.Arrays;
 
 public class DoltRemolders extends RemolderProvider {
     public DoltRemolders(GatherDataEvent event) {
@@ -53,14 +57,14 @@ public class DoltRemolders extends RemolderProvider {
         ).remolder(mining);
 
         this.advancement("tin_stuff", Consts.CAVERNS_AND_CHASMS.rl("adventure/find_monolith")).remolder(tin);
-        this.advancement("lead_stuff", DoltStringUtil.strings(str -> Consts.OREGANIZED.rl("advancement/story/" + str),"like_the_romans", "melting_point")).remolder(lead);
+        this.advancement("lead_stuff", DoltStringUtil.strings(str -> Consts.OREGANIZED.rl("story/" + str),"like_the_romans", "melting_point")).remolder(lead);
 
-        this.advancement("electrum_stuff", TERMINAL_VELOCITY.realPath(), ELECTRUM_GEAR.realPath()).remolder(electrum);
-        this.advancement("electrum_stuff", TERMINAL_VELOCITY.realPath(), ELECTRUM_GEAR.realPath()).remolder(electrum);
-        this.advancement("tame_all_slabfish", TAME_ALL_SLABFISH.realPath()).remolder(backpackSlabfish);
+        this.advancement("electrum_stuff", TERMINAL_VELOCITY.loc(), ELECTRUM_GEAR.loc()).remolder(electrum);
+        this.advancement("electrum_stuff", TERMINAL_VELOCITY.loc(), ELECTRUM_GEAR.loc()).remolder(electrum);
+        this.advancement("tame_all_slabfish", TAME_ALL_SLABFISH.loc()).remolder(backpackSlabfish);
 
         this.changeDesc(UPGRADE_TOOLS);
-        this.changeTitleDesc(MINE_STONE);
+        this.changeTitleDescFrame(MINE_STONE, Items.STONE);
         this.changeTitle(ELECTRUM_GEAR);
         this.changeFrame(KILL_MOB_NEAR_SCULK_CATALYST, AdvancementType.GOAL);
     }
@@ -71,13 +75,21 @@ public class DoltRemolders extends RemolderProvider {
             return this.entry(nm).path(nm);
         }
 
-        return this.entry(nm).path(new NamesResourceSelector(location));
+        return this.entry(nm).path(new NamesResourceSelector(Arrays.stream(location).map(rl->rl.withPrefix("advancement/")).toArray(ResourceLocation[]::new)));
     }
 
     private void changeTitleDesc(AdvancementKey key) {
         var changer = AdvancementRemolders.remoldDisplayInfo()
                 .description(Component.translatable("advancements.doltagen.remolded.%s.%s.%s.description".formatted(key.modid().id(), key.category(), key.name())))
                 .title(Component.translatable("advancements.doltagen.remolded.%s.%s.%s.title".formatted(key.modid().id(), key.category(), key.name()))).build();
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.realPath())).remolder(changer);
+    }
+
+    private void changeTitleDescFrame(AdvancementKey key, ItemLike itemLike) {
+        var changer = AdvancementRemolders.remoldDisplayInfo()
+                .description(Component.translatable("advancements.doltagen.remolded.%s.%s.%s.description".formatted(key.modid().id(), key.category(), key.name())))
+                .title(Component.translatable("advancements.doltagen.remolded.%s.%s.%s.title".formatted(key.modid().id(), key.category(), key.name())))
+                .icon(itemLike.asItem().getDefaultInstance()).build();
         this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.realPath())).remolder(changer);
     }
 

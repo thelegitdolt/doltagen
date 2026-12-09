@@ -5,5 +5,5 @@
     "target": "parent",
     "value": "doltagen:mining/mine_tin"
   },
-  "selector": "caverns_and_chasms:adventure/find_monolith"
+  "selector": "caverns_and_chasms:advancement/adventure/find_monolith"
 }

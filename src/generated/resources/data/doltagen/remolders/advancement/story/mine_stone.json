@@ -35,6 +35,14 @@
     },
     {
       "type": "replace",
+      "target": "$display[\"icon\"]",
+      "value": {
+        "count": 1,
+        "id": "minecraft:stone"
+      }
+    },
+    {
+      "type": "replace",
       "target": "$display[\"title\"]",
       "value": {
         "translate": "advancements.doltagen.remolded.minecraft.story.mine_stone.title"
