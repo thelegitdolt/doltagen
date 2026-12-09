@@ -59,7 +59,6 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
         OBTAIN_ELECTRUM.goal(MINING_ROOT.loc(), ElectrumItems.ELECTRUM_INGOT)
                 .addCriterion("have_electrum", InventoryChangeTrigger.TriggerInstance.hasItems(ElectrumItems.ELECTRUM_INGOT))
                 .save(consumer, OBTAIN_ELECTRUM.str());
-
     }
 
     private static String adventure(String name) {
@@ -117,6 +116,5 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
                                         new EntityEquipmentPredicate.Builder().offhand(ItemPredicate.Builder.item().of(item)))
                                 .build())
         ).build();
-
     }
 }

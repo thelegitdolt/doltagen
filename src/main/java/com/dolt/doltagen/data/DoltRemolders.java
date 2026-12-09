@@ -1,0 +1,93 @@
+package com.dolt.doltagen.data;
+
+import com.dolt.doltagen.Doltagen;
+import com.dolt.doltagen.utils.AdvancementKey;
+import com.dolt.doltagen.utils.Consts;
+import com.dolt.doltagen.utils.DoltStringUtil;
+import com.teamabnormals.blueprint.common.remolder.Remolder;
+import com.teamabnormals.blueprint.common.remolder.data.RemolderProvider;
+import com.teamabnormals.blueprint.common.remolder.util.AdvancementRemolders;
+import com.teamabnormals.blueprint.core.util.modification.selection.selectors.NamesResourceSelector;
+import net.minecraft.advancements.AdvancementType;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+public class DoltRemolders extends RemolderProvider {
+    public DoltRemolders(GatherDataEvent event) {
+        super(Doltagen.MOD_ID, PackOutput.Target.DATA_PACK, event.getGenerator().getPackOutput(), event.getLookupProvider());
+    }
+
+    @Override
+    protected void registerEntries(HolderLookup.Provider provider) {
+        registerAdvancementRemolders(provider);
+    }
+
+    public static final AdvancementKey LEAD_TO_DUST = Consts.OREGANIZED.advancement("story", "lead_to_dust");
+    public static final AdvancementKey ELECTRUM_GEAR = Consts.OREGANIZED.advancement("story", "electrum_gear");
+    public static final AdvancementKey TERMINAL_VELOCITY = Consts.OREGANIZED.advancement("adventure", "terminal_velocity");
+
+    public static final AdvancementKey UPGRADE_TOOLS = Consts.MINECRAFT.advancement("story", "upgrade_tools");
+    public static final AdvancementKey MINE_STONE = Consts.MINECRAFT.advancement("story", "mine_stone");
+    public static final AdvancementKey KILL_MOB_NEAR_SCULK_CATALYST = Consts.MINECRAFT.advancement("adventure", "kill_mob_near_sculk_catalyst");
+
+    public void registerAdvancementRemolders(HolderLookup.Provider provider) {
+        var mining = AdvancementRemolders.replaceParent(DoltAdvancements.MINING_ROOT.loc());
+        var tin = AdvancementRemolders.replaceParent(DoltAdvancements.MINE_TIN.loc());
+        var lead = AdvancementRemolders.replaceParent(LEAD_TO_DUST.loc());
+        var electrum = AdvancementRemolders.replaceParent(DoltAdvancements.OBTAIN_ELECTRUM.loc());
+
+        this.advancement("new_mining_tab",
+                Consts.CAVERNS_AND_CHASMS.rl("adventure/smelt_copper"),
+                LEAD_TO_DUST.loc(),
+                Consts.CAVERNS_AND_CHASMS.rl("adventure/copy_music_disc"),
+                Consts.speciesAdv(1, "break_limpet"),
+                Consts.MINECRAFT.rl("nether/obtain_ancient_debris")
+        ).remolder(mining);
+
+        this.advancement("tin_stuff", Consts.CAVERNS_AND_CHASMS.rl("adventure/find_monolith")).remolder(tin);
+        this.advancement("lead_stuff", DoltStringUtil.strings(str -> Consts.OREGANIZED.rl("story/" + str),"like_the_romans", "melting_point")).remolder(lead);
+
+        this.advancement("electrum_stuff", TERMINAL_VELOCITY.loc(), ELECTRUM_GEAR.loc()).remolder(electrum);
+
+        this.changeDesc(UPGRADE_TOOLS);
+        this.changeTitleDesc(MINE_STONE);
+        this.changeTitleDesc(ELECTRUM_GEAR);
+        this.changeFrame(KILL_MOB_NEAR_SCULK_CATALYST, AdvancementType.GOAL);
+    }
+
+    public RemolderProvider.Entry advancement(String name, ResourceLocation... location) {
+        String nm = "advancement/" + name;
+        if (location.length == 0) {
+            return this.entry(nm).path(nm);
+        }
+
+        return this.entry(nm).path(new NamesResourceSelector(location));
+    }
+
+    private void changeTitleDesc(AdvancementKey key) {
+        var changer = AdvancementRemolders.remoldDisplayInfo()
+                .description(Component.translatable("advancements.doltagen.remolded.%s.%s.%s.description".formatted(key.modid().id(), key.category(), key.name())))
+                .title(Component.translatable("advancements.doltagen.remolded.%s.%s.%s.title".formatted(key.modid().id(), key.category(), key.name()))).build();
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.loc())).remolder(changer);
+    }
+
+    private void changeDesc(AdvancementKey key) {
+        var descChanger = AdvancementRemolders.remoldDisplayInfo().description(Component
+                .translatable("advancements.doltagen.remolded.%s.%s.%s.description".formatted(key.modid().id(), key.category(), key.name()))).build();
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.loc())).remolder(descChanger);
+    }
+
+    private void changeFrame(AdvancementKey key, AdvancementType newType) {
+        var typeChanger = AdvancementRemolders.remoldDisplayInfo().type(newType).build();
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.loc())).remolder(typeChanger);
+    }
+
+    private void changeTitle(AdvancementKey key) {
+        var nameChanger = AdvancementRemolders.remoldDisplayInfo().title(Component
+                .translatable("advancements.doltagen.remolded.%s.%s.%s.title".formatted(key.modid().id(), key.category(), key.name()))).build();
+        this.advancement(key.loc().getPath()).path(new NamesResourceSelector(key.loc())).remolder(nameChanger);
+    }
+}

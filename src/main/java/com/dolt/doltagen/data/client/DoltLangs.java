@@ -2,6 +2,7 @@ package com.dolt.doltagen.data.client;
 
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.data.DoltAdvancements;
+import com.dolt.doltagen.data.DoltRemolders;
 import com.dolt.doltagen.utils.AdvancementKey;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -19,6 +20,23 @@ public class DoltLangs extends LanguageProvider {
         advancement(DoltAdvancements.MINING_ROOT, "Mining", "Beneath there are caverns... and chasms");
         advancement(DoltAdvancements.MINE_TIN, "Fascinating Natural Phenomena", "Excavate an oddly shaped vein of tin ore. Could it be pointing to something...?");
         advancement(DoltAdvancements.OBTAIN_ELECTRUM, "Electrumdynamix", "Infuse molten metal with the power of speed to create an electrum ingot");
+
+        remoldedAdvDesc(DoltRemolders.UPGRADE_TOOLS, "Construct your first ever pickaxe with no other possible pickaxes to make beforehand");
+        remoldedAdv(DoltRemolders.MINE_STONE, "Rock & Stone", "Mine a stone block with your bare hands");
+        remoldedAdvTitle(DoltRemolders.ELECTRUM_GEAR, "Electrumman Adventures");
+    }
+
+    private void remoldedAdv(AdvancementKey key, String title, String desc) {
+        this.add("advancements.doltagen.remolded.%s.%s.%s.title".formatted(Doltagen.MOD_ID, key.category(), key.name()), title);
+        this.add("advancements.doltagen.remolded.%s.%s.%s.desc".formatted(Doltagen.MOD_ID, key.category(), key.name()), desc);
+    }
+
+    private void remoldedAdvDesc(AdvancementKey key, String desc) {
+        this.add("advancements.doltagen.remolded.%s.%s.%s.title".formatted(Doltagen.MOD_ID, key.category(), key.name()), desc);
+    }
+
+    private void remoldedAdvTitle(AdvancementKey key, String title) {
+        this.add("advancements.doltagen.remolded.%s.%s.%s.title".formatted(Doltagen.MOD_ID, key.category(), key.name()), title);
     }
 
     private void advancement(AdvancementKey key, String title, String desc) {

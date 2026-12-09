@@ -7,7 +7,11 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
-public record AdvancementKey(String category, String name) {
+public record AdvancementKey(Consts.ModId modid, String category, String name) {
+    public AdvancementKey(String category, String name) {
+        this(new Consts.ModId(Doltagen.MOD_ID), category, name);
+    }
+
     public Advancement.Builder goal(ResourceLocation parent, ItemLike icon) {
         return createAdvancement(parent, icon, AdvancementType.TASK, true, true, false, 0);
     }
@@ -17,7 +21,7 @@ public record AdvancementKey(String category, String name) {
     }
 
     public ResourceLocation loc() {
-        return Doltagen.rl(category + "/" + name);
+        return modid.rl(category + "/" + name);
     }
 
     public String str() {

@@ -3,6 +3,7 @@ package com.dolt.doltagen;
 import com.dolt.doltagen.core.registry.DoltCriteriaTriggers;
 import com.dolt.doltagen.data.DoltAdvancements;
 import com.dolt.doltagen.data.DoltRecipes;
+import com.dolt.doltagen.data.DoltRemolders;
 import com.dolt.doltagen.data.client.DoltLangs;
 import com.dolt.doltagen.data.client.DoltResourceRemolder;
 import com.dolt.doltagen.data.tag.*;
@@ -62,6 +63,7 @@ public class Doltagen {
         dataGen.addProvider(includeServer, new DoltDamageTypeTags(event));
         dataGen.addProvider(includeServer, new DoltEntityTags(event));
         dataGen.addProvider(includeServer, new DoltDataMapsProvider(event));
+        dataGen.addProvider(includeServer, new DoltRemolders(event));
 //        dataGen.addProvider(includeServer, new DoltLootTables(event));
         dataGen.addProvider(includeServer, new DoltRecipes(event));
         dataGen.addProvider(includeServer, DoltAdvancements.create(event, newProvider));

@@ -16,17 +16,25 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import oshi.annotation.concurrent.Immutable;
 
 public class Consts {
     public static final ModId MINECRAFT = new ModId("minecraft");
-    public static final ModId ENVIRONMENTAL = new ModId("spawn");
+    public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
+    public static final ModId ENVIRONMENTAL = new ModId("environmental");
+    public static final ModId OREGANIZED = new ModId("oreganized");
     public static final ModId SPAWN = new ModId("spawn");
+    public static final ModId SPECIES = new ModId("species");
 
     public static final ModResource SEAHORSE_BUCKET = SPAWN.registrableItem("seahorse_bucket");
     public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");
 
     public static final ModResource SLABFISH = ENVIRONMENTAL.registrableEntity("slabfish");
     public static final ModResource MUSIC_DISC_SLABRAVE = ENVIRONMENTAL.registrableItem("music_disc_slabrave");
+
+    public static ResourceLocation speciesAdv(int v, String postfix) {
+        return SPECIES.rl("species/v%d/%s".formatted(v, postfix));
+    }
 
     public record ModId(String id) {
         public boolean loaded() {
@@ -47,6 +55,10 @@ public class Consts {
 
         public ModResource resource(String path) {
             return new ModResource(rl(path));
+        }
+
+        public AdvancementKey advancement(String category, String name) {
+            return new AdvancementKey(this, category, name);
         }
 
         public ModResource registrableBlock(String path) {

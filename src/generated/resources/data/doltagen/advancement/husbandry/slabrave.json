@@ -1,5 +1,5 @@
 {
-  "parent": "spawn:husbandry/backpack_slabfish",
+  "parent": "environmental:husbandry/backpack_slabfish",
   "criteria": {
     "start_slabrave": {
       "conditions": {
@@ -8,7 +8,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "spawn:slabfish"
+              "type": "environmental:slabfish"
             }
           }
         ],
@@ -25,7 +25,7 @@
     },
     "icon": {
       "count": 1,
-      "id": "spawn:music_disc_slabrave"
+      "id": "environmental:music_disc_slabrave"
     },
     "title": {
       "translate": "advancements.doltagen.husbandry.slabrave.title"

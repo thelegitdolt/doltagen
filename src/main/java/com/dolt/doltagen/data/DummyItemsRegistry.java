@@ -36,12 +36,7 @@ public class DummyItemsRegistry {
             });
             DUMMY_ENTITIES.forEach(resource -> {
                 event.register(Registries.ENTITY_TYPE, reg -> reg.register(resource.loc(),
-                        EntityType.Builder.<Zombie>of(Zombie::new, MobCategory.MONSTER)
-                                .sized(0.6F, 1.95F)
-                                .eyeHeight(1.74F)
-                                .passengerAttachments(2.0125F)
-                                .ridingOffset(-0.7F)
-                                .clientTrackingRange(8).build(resource.loc().getPath())
+                        EntityType.Builder.<Zombie>of(Zombie::new, MobCategory.MONSTER).build(resource.loc().getPath())
                 ));
             });
         }
