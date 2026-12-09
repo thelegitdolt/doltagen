@@ -30,8 +30,8 @@ public record AdvancementKey(Consts.ModId modid, String category, String name) {
 
     public Advancement.Builder root(ItemLike icon, ResourceLocation background) {
         return Advancement.Builder.advancement().display(icon.asItem(),
-                Doltagen.translatable("advancements.%s." + category + "." + name + ".title"),
-                Doltagen.translatable("advancements.%s." + category + "." + name + ".description"),
+                modid.translatable("advancements.%s." + category + "." + name + ".title"),
+                modid.translatable("advancements.%s." + category + "." + name + ".description"),
                 background, AdvancementType.TASK, false, false, false);
     }
 
