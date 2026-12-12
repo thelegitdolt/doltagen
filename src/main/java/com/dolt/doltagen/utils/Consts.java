@@ -20,16 +20,32 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import oshi.annotation.concurrent.Immutable;
 
 public class Consts {
+    public static final ModId ABNORMALS_DELIGHT = new ModId("abnormals_delight");
+
     public static final ModId ALEXSCAVES = new ModId("alexscaves");
-    public static final ModId MINECRAFT = new ModId("minecraft");
+    public static final ModId AUTUMNITY = new ModId("autumnity");
+    public static final ModId ATMOSPHERIC = new ModId("atmospheric");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
+    public static final ModId DUNGEONSDELIGHT = new ModId("dungeonsdelight");
+    public static final ModId DYE_DEPOT = new ModId("dye_depot");
     public static final ModId ENVIRONMENTAL = new ModId("environmental");
+    public static final ModId MINECRAFT = new ModId("minecraft");
+    public static final ModId MYNETHERSDELIGHT = new ModId("mynethersdelight");
     public static final ModId OREGANIZED = new ModId("oreganized");
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
 
+    public static final ModResource VENISON = ENVIRONMENTAL.resource("venison");
+    public static final ModResource DUCK = ENVIRONMENTAL.resource("duck");
+    public static final ModResource TURKEY = AUTUMNITY.resource("turkey");
+    public static final ModResource SAUSAGE = MYNETHERSDELIGHT.registrableItem("hoglin_sausage");
+    public static final ModResource SNIFFER_SHANK = DUNGEONSDELIGHT.resource("sniffer_shank");
+
     public static final ModResource SEAHORSE_BUCKET = SPAWN.registrableItem("seahorse_bucket");
     public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");
+
+    public static final ModResource YUCCA_GATEAU = ATMOSPHERIC.registrableItem("yucca_gateau");
+    public static final ModResource CARMINE_HUSK = ATMOSPHERIC.registrableItem("carmine_husk");
 
     public static final ModResource SLABFISH = ENVIRONMENTAL.registrableEntity("slabfish");
     public static final ModResource MUSIC_DISC_SLABRAVE = ENVIRONMENTAL.registrableItem("music_disc_slabrave");
@@ -39,6 +55,7 @@ public class Consts {
     public static final ModResource BLOCK_OF_URANIUM = ALEXSCAVES.registrableItem("block_of_uranium");
     public static final ModResource URANIUM_ROD = ALEXSCAVES.registrableItem("uranium_rod");
     public static final ModResource FISSILE_CORE = ALEXSCAVES.registrableItem("fissile_core");
+    public static final ModResource HEAVY_BONE = ALEXSCAVES.registrableItem("heavy_bone");
     public static final ModResource GALENA = ALEXSCAVES.registrableItem("galena");
     public static final ModResource FERROUSLIME_BALL = ALEXSCAVES.registrableItem("ferrouslime_ball");
     public static final ModResource POLYMER_PLATE = ALEXSCAVES.registrableItem("polymer_plate");
@@ -47,6 +64,23 @@ public class Consts {
     public static final ModResource NUCLEAR_FURNACE_COMPONENT = ALEXSCAVES.registrableItem("nuclear_furnace_component");
     public static final ModResource NUCLEAR_BOMB = ALEXSCAVES.registrableItem("nuclear_bomb");
     public static final ModResource NUCLEAR_SIREN = ALEXSCAVES.registrableItem("nuclear_siren");
+
+    public static final ModResource ROSE_DYE = DYE_DEPOT.registrableItem("rose_dye");
+    public static final ModResource MAROON_DYE = DYE_DEPOT.registrableItem("maroon_dye");
+    public static final ModResource GINGER_DYE = DYE_DEPOT.registrableItem("ginger_dye");
+    public static final ModResource TAN_DYE = DYE_DEPOT.registrableItem("tan_dye");
+    public static final ModResource BEIGE_DYE = DYE_DEPOT.registrableItem("beige_dye");
+    public static final ModResource CORAL_DYE = DYE_DEPOT.registrableItem("coral_dye");
+    public static final ModResource OLIVE_DYE = DYE_DEPOT.registrableItem("olive_dye");
+    public static final ModResource FOREST_DYE = DYE_DEPOT.registrableItem("forest_dye");
+    public static final ModResource VERDANT_DYE = DYE_DEPOT.registrableItem("verdant_dye");
+    public static final ModResource AMBER_DYE = DYE_DEPOT.registrableItem("amber_dye");
+    public static final ModResource TEAL_DYE = DYE_DEPOT.registrableItem("teal_dye");
+    public static final ModResource MINT_DYE = DYE_DEPOT.registrableItem("mint_dye");
+    public static final ModResource AQUA_DYE = DYE_DEPOT.registrableItem("aqua_dye");
+    public static final ModResource SLATE_DYE = DYE_DEPOT.registrableItem("slate_dye");
+    public static final ModResource NAVY_DYE = DYE_DEPOT.registrableItem("navy_dye");
+    public static final ModResource INDIGO_DYE = DYE_DEPOT.registrableItem("indigo_dye");
 
     public static ResourceLocation speciesAdv(int v, String postfix) {
         return SPECIES.rl("species/v%d/%s".formatted(v, postfix));

@@ -32,7 +32,11 @@ public class DoltMechanicalCraftingRecipes extends MechanicalCraftingRecipeGen {
                             .patternLine("mpnpm")
                             .patternLine("mfufm")
                             .patternLine(" mmm ")
-                    );
+                    ),
+
+            YUCCA_GATEAU = create(Consts.YUCCA_GATEAU::item)
+                    .recipe(b -> b.key('y', Consts.YUCCA_GATEAU.item())
+                            .patternLine("yyyyy").patternLine("yyyyy"));
 
 
 
