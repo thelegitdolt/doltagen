@@ -6,6 +6,7 @@ import com.dolt.doltagen.data.DoltRecipes;
 import com.dolt.doltagen.data.DoltRemolders;
 import com.dolt.doltagen.data.client.DoltLangs;
 import com.dolt.doltagen.data.client.DoltResourceRemolder;
+import com.dolt.doltagen.data.recipes.create.DoltMechanicalCraftingRecipes;
 import com.dolt.doltagen.data.tag.*;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
@@ -66,6 +67,8 @@ public class Doltagen {
         dataGen.addProvider(includeServer, new DoltRemolders(event));
 //        dataGen.addProvider(includeServer, new DoltLootTables(event));
         dataGen.addProvider(includeServer, new DoltRecipes(event));
+
+        dataGen.addProvider(includeServer, new DoltMechanicalCraftingRecipes(event));
         dataGen.addProvider(includeServer, DoltAdvancements.create(event, newProvider));
 
         boolean includeClient = event.includeClient();

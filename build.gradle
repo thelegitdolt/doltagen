@@ -20,6 +20,8 @@ sourceSets.main.resources {
 
 repositories {
     maven { url "https://maven.teamabnormals.com/" }
+    maven { url = "https://maven.ithundxr.dev/snapshots" } // Registrate
+    maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
     exclusiveContent {
         forRepository {
             maven {
@@ -77,6 +79,13 @@ dependencies {
     implementation "com.teamabnormals:blueprint:${project.minecraft_version}-${project.blueprint}"
     implementation "maven.modrinth:caverns-and-chasms:${project.cavernschasms}"
     implementation "maven.modrinth:oreganized:${project.oreganized}"
+    implementation("com.simibubi.create:create-${minecraft_version}:${project.create}:slim") { transitive = false }
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+
+
 }
 
 tasks.withType(ProcessResources).configureEach {

@@ -1,6 +1,7 @@
 package com.dolt.doltagen.utils;
 
 import com.dolt.doltagen.data.DummyItemsRegistry;
+import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -19,6 +20,7 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import oshi.annotation.concurrent.Immutable;
 
 public class Consts {
+    public static final ModId ALEXSCAVES = new ModId("alexscaves");
     public static final ModId MINECRAFT = new ModId("minecraft");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
     public static final ModId ENVIRONMENTAL = new ModId("environmental");
@@ -31,6 +33,20 @@ public class Consts {
 
     public static final ModResource SLABFISH = ENVIRONMENTAL.registrableEntity("slabfish");
     public static final ModResource MUSIC_DISC_SLABRAVE = ENVIRONMENTAL.registrableItem("music_disc_slabrave");
+
+    public static final ModResource SCRAP_METAL = ALEXSCAVES.registrableItem("scrap_metal");
+    public static final ModResource CHARRED_REMNANT = ALEXSCAVES.registrableItem("charred_remnant");
+    public static final ModResource BLOCK_OF_URANIUM = ALEXSCAVES.registrableItem("block_of_uranium");
+    public static final ModResource URANIUM_ROD = ALEXSCAVES.registrableItem("uranium_rod");
+    public static final ModResource FISSILE_CORE = ALEXSCAVES.registrableItem("fissile_core");
+    public static final ModResource GALENA = ALEXSCAVES.registrableItem("galena");
+    public static final ModResource FERROUSLIME_BALL = ALEXSCAVES.registrableItem("ferrouslime_ball");
+    public static final ModResource POLYMER_PLATE = ALEXSCAVES.registrableItem("polymer_plate");
+    public static final ModResource TELECORE = ALEXSCAVES.registrableItem("telecore");
+    public static final ModResource BLOCK_OF_SCARLET_NEODYMIUM = ALEXSCAVES.registrableItem("block_of_scarlet_neodymium");
+    public static final ModResource NUCLEAR_FURNACE_COMPONENT = ALEXSCAVES.registrableItem("nuclear_furnace_component");
+    public static final ModResource NUCLEAR_BOMB = ALEXSCAVES.registrableItem("nuclear_bomb");
+    public static final ModResource NUCLEAR_SIREN = ALEXSCAVES.registrableItem("nuclear_siren");
 
     public static ResourceLocation speciesAdv(int v, String postfix) {
         return SPECIES.rl("species/v%d/%s".formatted(v, postfix));
