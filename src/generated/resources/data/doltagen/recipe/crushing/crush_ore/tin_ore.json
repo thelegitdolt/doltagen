@@ -1,0 +1,10 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "caverns_and_chasms:tin_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": []
+}

@@ -1,0 +1,10 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "oreganized:deepslate_lead_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": []
+}

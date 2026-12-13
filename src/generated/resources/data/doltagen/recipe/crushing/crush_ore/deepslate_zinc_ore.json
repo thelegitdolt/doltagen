@@ -1,0 +1,10 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "create:deepslate_zinc_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": []
+}
