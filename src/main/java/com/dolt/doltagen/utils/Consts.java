@@ -20,12 +20,10 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import oshi.annotation.concurrent.Immutable;
 
 public class Consts {
-    public static final ModId ABNORMALS_DELIGHT = new ModId("abnormals_delight");
-
-    public static final ModId ALEXSCAVES = new ModId("alexscaves");
     public static final ModId AUTUMNITY = new ModId("autumnity");
     public static final ModId ATMOSPHERIC = new ModId("atmospheric");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
+    public static final ModId DARKERDEPTHS = new ModId("darkerdepths");
     public static final ModId DUNGEONSDELIGHT = new ModId("dungeonsdelight");
     public static final ModId DYE_DEPOT = new ModId("dye_depot");
     public static final ModId ENVIRONMENTAL = new ModId("environmental");
@@ -34,6 +32,7 @@ public class Consts {
     public static final ModId OREGANIZED = new ModId("oreganized");
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
+    public static final ModId WINDSWEPT = new ModId("windswept");
 
     public static final ModResource VENISON = ENVIRONMENTAL.resource("venison");
     public static final ModResource DUCK = ENVIRONMENTAL.resource("duck");
@@ -45,25 +44,13 @@ public class Consts {
     public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");
 
     public static final ModResource YUCCA_GATEAU = ATMOSPHERIC.registrableItem("yucca_gateau");
+    public static final ModResource DOLERITE = ATMOSPHERIC.registrableItem("dolerite");
     public static final ModResource CARMINE_HUSK = ATMOSPHERIC.registrableItem("carmine_husk");
 
     public static final ModResource SLABFISH = ENVIRONMENTAL.registrableEntity("slabfish");
     public static final ModResource MUSIC_DISC_SLABRAVE = ENVIRONMENTAL.registrableItem("music_disc_slabrave");
 
-    public static final ModResource SCRAP_METAL = ALEXSCAVES.registrableItem("scrap_metal");
-    public static final ModResource CHARRED_REMNANT = ALEXSCAVES.registrableItem("charred_remnant");
-    public static final ModResource BLOCK_OF_URANIUM = ALEXSCAVES.registrableItem("block_of_uranium");
-    public static final ModResource URANIUM_ROD = ALEXSCAVES.registrableItem("uranium_rod");
-    public static final ModResource FISSILE_CORE = ALEXSCAVES.registrableItem("fissile_core");
-    public static final ModResource HEAVY_BONE = ALEXSCAVES.registrableItem("heavy_bone");
-    public static final ModResource GALENA = ALEXSCAVES.registrableItem("galena");
-    public static final ModResource FERROUSLIME_BALL = ALEXSCAVES.registrableItem("ferrouslime_ball");
-    public static final ModResource POLYMER_PLATE = ALEXSCAVES.registrableItem("polymer_plate");
-    public static final ModResource TELECORE = ALEXSCAVES.registrableItem("telecore");
-    public static final ModResource BLOCK_OF_SCARLET_NEODYMIUM = ALEXSCAVES.registrableItem("block_of_scarlet_neodymium");
-    public static final ModResource NUCLEAR_FURNACE_COMPONENT = ALEXSCAVES.registrableItem("nuclear_furnace_component");
-    public static final ModResource NUCLEAR_BOMB = ALEXSCAVES.registrableItem("nuclear_bomb");
-    public static final ModResource NUCLEAR_SIREN = ALEXSCAVES.registrableItem("nuclear_siren");
+    public static final ModResource SHALE = WINDSWEPT.registrableItem("shale");
 
     public static final ModResource ROSE_DYE = DYE_DEPOT.registrableItem("rose_dye");
     public static final ModResource MAROON_DYE = DYE_DEPOT.registrableItem("maroon_dye");
@@ -81,6 +68,12 @@ public class Consts {
     public static final ModResource SLATE_DYE = DYE_DEPOT.registrableItem("slate_dye");
     public static final ModResource NAVY_DYE = DYE_DEPOT.registrableItem("navy_dye");
     public static final ModResource INDIGO_DYE = DYE_DEPOT.registrableItem("indigo_dye");
+
+    public static final ModResource ARIDROCK = DARKERDEPTHS.registrableItem("aridrock");
+    public static final ModResource DUSKROCK = DARKERDEPTHS.registrableItem("duskrock");
+    public static final ModResource DARKSLATE = DARKERDEPTHS.registrableItem("darkslate");
+    public static final ModResource GRIMESTONE = DARKERDEPTHS.registrableItem("grimestone");
+    public static final ModResource GLOW_GRIME = DARKERDEPTHS.registrableItem("glow_grime");
 
     public static ResourceLocation speciesAdv(int v, String postfix) {
         return SPECIES.rl("species/v%d/%s".formatted(v, postfix));

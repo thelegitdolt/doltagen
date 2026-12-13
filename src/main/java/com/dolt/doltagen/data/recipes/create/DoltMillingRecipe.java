@@ -3,6 +3,7 @@ package com.dolt.doltagen.data.recipes.create;
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.data.tag.DoltTags;
 import com.dolt.doltagen.utils.Consts;
+import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
 import com.simibubi.create.api.data.recipe.MillingRecipeGen;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -14,7 +15,7 @@ public class DoltMillingRecipe extends MillingRecipeGen {
     }
 
     GeneratedRecipe
-            HEAVY_BONE = create(Consts.HEAVY_BONE::item, b -> b.duration(150)
+            HEAVY_BONE = create(ACItemRegistry.HEAVY_BONE::get, b -> b.duration(150)
                     .output(Items.BONE_MEAL, 5)
                     .output(.50f, Items.WHITE_DYE, 1)
                     .output(.25f, Items.BONE_MEAL, 2)),
