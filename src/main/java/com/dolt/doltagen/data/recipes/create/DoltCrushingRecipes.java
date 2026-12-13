@@ -9,10 +9,10 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.CrushingRecipeGen;
 import com.simibubi.create.content.kinetics.crusher.CrushingRecipe;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
-import com.simibubi.create.foundation.mixin.accessor.FallingBlockEntityAccessor;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import galena.oreganized.plumbum.index.PlumbumItems;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -82,8 +82,9 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
 
 
     private GeneratedRecipe sculkCrush(Item item, float chance, int count) {
-        String name = RegUtil.itemId(item).getPath();
-        return create(name + "_crush", () -> item, b -> b
+        ResourceLocation name = Doltagen.rl(RegUtil.itemId(item).getPath()).withSuffix("_crush_cool");
+        return create(name, b -> b
+                .require(item)
                 .duration(100)
                 .output(chance, AllItems.EXP_NUGGET, count));
     }
@@ -93,7 +94,7 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
     }
 
     private GeneratedRecipe stoneCrush(ItemLike item, UnaryOperator<StandardProcessingRecipe.Builder<CrushingRecipe>> transform) {
-        String name = RegUtil.itemId(item.asItem()).getPath() + "_crush_good";
-        return create(name, () -> item, b -> transform.apply(b).duration(200));
+        ResourceLocation name = Doltagen.rl(RegUtil.itemId(item.asItem()).getPath()).withSuffix( "_crush_good");
+        return create(name, b -> transform.apply(b).require(item).duration(200));
     }
 }
