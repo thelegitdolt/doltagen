@@ -8,7 +8,6 @@ import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.CrushingRecipeGen;
 import com.simibubi.create.content.kinetics.crusher.CrushingRecipe;
-import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import galena.oreganized.plumbum.index.PlumbumItems;
@@ -20,17 +19,24 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.function.UnaryOperator;
 
+import static com.simibubi.create.content.processing.recipe.StandardProcessingRecipe.Builder;
+
 @SuppressWarnings("unused")
 public class DoltCrushingRecipes extends CrushingRecipeGen {
     public DoltCrushingRecipes(GatherDataEvent event) {
         super(event.getGenerator().getPackOutput(), event.getLookupProvider(), Doltagen.MOD_ID);
     }
 
+    private static final float qrt = 0.25f;
+    private static final float ct = 0.1f;
+    private static final float ni = 0.05f;
+
     GeneratedRecipe
-            SCULK = sculkCrush(Items.SCULK, 0.33f, 1),
-            SCULK_CATALYST = sculkCrush(Items.SCULK_CATALYST, 0.33f, 2),
-            SCULK_SENSOR = sculkCrush(Items.SCULK_SENSOR, 0.33f, 2),
-            SCULK_SHRIEKER = sculkCrush(Items.SCULK_SHRIEKER, 0.33f, 2),
+
+    SCULK = sculkCrush(Items.SCULK, 0.33f, 1),
+    SCULK_CATALYST = sculkCrush(Items.SCULK_CATALYST, 0.33f, 2),
+    SCULK_SENSOR = sculkCrush(Items.SCULK_SENSOR, 0.33f, 2),
+    SCULK_SHRIEKER = sculkCrush(Items.SCULK_SHRIEKER, 0.33f, 2),
     // start stones
             GRANITE = stoneCrush(Items.GRANITE, b -> b
                 .output(0.25f, Items.RED_SAND)
@@ -78,23 +84,38 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
             GRIMSTONE = stoneCrush(Consts.GRIMESTONE, b -> b
                     .output(0.05f, Items.COBBLESTONE)
                     .output(0.05f, Items.BONE_MEAL)
-                    .output(0.025f, Consts.GLOW_GRIME.item()));
+                    .output(0.025f, Consts.GLOW_GRIME.item())),
+    // misc
+    COTTON = doltagen(Consts.COTTON_FLOWER.item(), b -> b
+            .output(Items.STRING)
+            .output(qrt, Items.STRING, 2)
+            .output(qrt, Consts.COTTON_SEEDS.item())),
+    FOSSIL_FUEL = doltagen(Consts.FOSSIL_FUEL, b -> b
+            .output(Items.BLACK_DYE)
+            .output(ct, Items.GRAY_DYE)),
+    WARPED_WART = doltagen("warped_wart_get", Items.WARPED_WART_BLOCK, b -> b
+            .output(ct, Consts.WARPED_WART.item()));
+
+    private GeneratedRecipe doltagen(String name, ItemLike item, UnaryOperator<Builder<CrushingRecipe>> trans) {
+        return create(Doltagen.rl(name), b -> b.require(item).duration(100));
+    } private GeneratedRecipe doltagen(String name, Consts.ModResource item, UnaryOperator<Builder<CrushingRecipe>> trans) {return create(Doltagen.rl(name), b -> b.require(item.item()).duration(100));}
+
+    private GeneratedRecipe doltagen(ItemLike item, UnaryOperator<Builder<CrushingRecipe>> trans) {
+        ResourceLocation name = Doltagen.rl(RegUtil.itemId(item.asItem()).getPath()).withSuffix("_crush_cool");
+        return create(name, b -> b
+                .require(item)
+                .duration(100));
+    } private GeneratedRecipe doltagen(Consts.ModResource item, UnaryOperator<Builder<CrushingRecipe>> trans) {return doltagen(item.item(), trans);}
 
 
     private GeneratedRecipe sculkCrush(Item item, float chance, int count) {
-        ResourceLocation name = Doltagen.rl(RegUtil.itemId(item).getPath()).withSuffix("_crush_cool");
-        return create(name, b -> b
-                .require(item)
-                .duration(100)
+        ResourceLocation name = Doltagen.rl(RegUtil.itemId(item).getPath()).withSuffix("_crush_sculk");
+        return create(name, b -> b.require(item).duration(100)
                 .output(chance, AllItems.EXP_NUGGET, count));
     }
 
-    private GeneratedRecipe stoneCrush(Consts.ModResource item, UnaryOperator<StandardProcessingRecipe.Builder<CrushingRecipe>> transform) {
-        return stoneCrush(item.item(), transform);
-    }
-
-    private GeneratedRecipe stoneCrush(ItemLike item, UnaryOperator<StandardProcessingRecipe.Builder<CrushingRecipe>> transform) {
-        ResourceLocation name = Doltagen.rl(RegUtil.itemId(item.asItem()).getPath()).withSuffix( "_crush_good");
+    private GeneratedRecipe stoneCrush(ItemLike item, UnaryOperator<Builder<CrushingRecipe>> transform) {
+        ResourceLocation name = Doltagen.rl(RegUtil.itemId(item.asItem()).getPath()).withSuffix( "_crush_stone");
         return create(name, b -> transform.apply(b).require(item).duration(200));
-    }
+    } private GeneratedRecipe stoneCrush(Consts.ModResource item, UnaryOperator<Builder<CrushingRecipe>> transform) { return stoneCrush(item.item(), transform);}
 }

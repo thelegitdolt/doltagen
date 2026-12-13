@@ -27,8 +27,10 @@ public class Consts {
     public static final ModId DUNGEONSDELIGHT = new ModId("dungeonsdelight");
     public static final ModId DYE_DEPOT = new ModId("dye_depot");
     public static final ModId ENVIRONMENTAL = new ModId("environmental");
+    public static final ModId ETCETERA = new ModId("etcetera");
     public static final ModId MINECRAFT = new ModId("minecraft");
     public static final ModId MYNETHERSDELIGHT = new ModId("mynethersdelight");
+    public static final ModId JNE = new ModId("netherexp");
     public static final ModId OREGANIZED = new ModId("oreganized");
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
@@ -40,8 +42,13 @@ public class Consts {
     public static final ModResource SAUSAGE = MYNETHERSDELIGHT.registrableItem("hoglin_sausage");
     public static final ModResource SNIFFER_SHANK = DUNGEONSDELIGHT.resource("sniffer_shank");
 
+    public static final ModResource COTTON_SEEDS = ETCETERA.registrableItem("cotton_seeds");
+    public static final ModResource COTTON_FLOWER = ETCETERA.registrableItem("cotton_flower");
+
     public static final ModResource SEAHORSE_BUCKET = SPAWN.registrableItem("seahorse_bucket");
     public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");
+    public static final ModResource WARPED_WART = JNE.registrableItem("warped_wart");
+    public static final ModResource FOSSIL_FUEL = JNE.registrableItem("fossil_fuel");
 
     public static final ModResource YUCCA_GATEAU = ATMOSPHERIC.registrableItem("yucca_gateau");
     public static final ModResource DOLERITE = ATMOSPHERIC.registrableItem("dolerite");

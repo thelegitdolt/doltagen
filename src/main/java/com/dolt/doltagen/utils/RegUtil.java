@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -65,8 +66,8 @@ public class RegUtil {
         return BuiltInRegistries.ENTITY_TYPE.get(location);
     }
 
-    public static ResourceLocation itemId(Item item) {
-        return BuiltInRegistries.ITEM.getKey(item);
+    public static ResourceLocation itemId(ItemLike item) {
+        return BuiltInRegistries.ITEM.getKey(item.asItem());
     }
 
     public static ResourceLocation blockId(Block block) {
