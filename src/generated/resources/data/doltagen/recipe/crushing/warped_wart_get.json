@@ -6,5 +6,10 @@
     }
   ],
   "processing_time": 100,
-  "results": []
+  "results": [
+    {
+      "chance": 0.1,
+      "id": "netherexp:warped_wart"
+    }
+  ]
 }

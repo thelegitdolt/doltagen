@@ -125,7 +125,7 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
 
 
     private GeneratedRecipe doltagen(String name, ItemLike item, UnaryOperator<Builder<CrushingRecipe>> trans) {
-        return create(Doltagen.rl(name), b -> b.require(item).duration(100));
+        return create(Doltagen.rl(name), b -> trans.apply(b).require(item).duration(100));
     } private GeneratedRecipe doltagen(String name, Consts.ModResource item, UnaryOperator<Builder<CrushingRecipe>> trans) {return create(Doltagen.rl(name), b -> b.require(item.item()).duration(100));}
 
     private GeneratedRecipe doltagen(ItemLike item, UnaryOperator<Builder<CrushingRecipe>> trans) {

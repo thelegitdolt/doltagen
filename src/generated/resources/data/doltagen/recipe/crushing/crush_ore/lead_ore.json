@@ -6,5 +6,23 @@
     }
   ],
   "processing_time": 100,
-  "results": []
+  "results": [
+    {
+      "count": 3,
+      "id": "oreganized:raw_lead"
+    },
+    {
+      "chance": 0.25,
+      "count": 2,
+      "id": "oreganized:raw_lead"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:stone"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    }
+  ]
 }
