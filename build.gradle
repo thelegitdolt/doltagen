@@ -90,6 +90,7 @@ dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
     implementation "com.teamabnormals:blueprint:${project.minecraft_version}-${project.blueprint}"
     implementation "maven.modrinth:caverns-and-chasms:${project.cavernschasms}"
+    implementation "maven.modrinth:farmers-delight:${project.fd}"
     implementation "maven.modrinth:oreganized:${project.oreganized}"
     implementation("com.simibubi.create:create-${minecraft_version}:${project.create}:slim") { transitive = false }
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")

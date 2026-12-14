@@ -2,6 +2,7 @@ package com.dolt.doltagen.data.recipes.create;
 
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.utils.Consts;
+import com.dolt.doltagen.utils.CopperUtil;
 import com.dolt.doltagen.utils.RegUtil;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
@@ -123,6 +124,14 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
             LEAD_ORE = oreCrush(PlumbumBlocks.LEAD_ORE, PlumbumItems.RAW_LEAD, Items.STONE, 3),
             DEEPSLATE_LEAD_ORE = oreCrush(PlumbumBlocks.DEEPSLATE_LEAD_ORE, PlumbumItems.RAW_LEAD, Items.DEEPSLATE, 3);
 
+    {
+        CopperUtil.copperRecipe("copper_horse_armor", Items.COPPER_INGOT, CCItems.COPPER_HORSE_ARMOR.asItem(), (name, ing, horseArmor) -> {
+            crushHorseArmor(name, horseArmor, ing);
+        });
+        crushHorseArmor("silver_horse_armor", CCItems.SILVER_INGOT, CCItems.SILVER_HORSE_ARMOR);
+        crushHorseArmor("iron_horse_armor", Items.IRON_INGOT, Items.IRON_HORSE_ARMOR);
+        crushHorseArmor("gold_horse_armor", Items.GOLD_INGOT, Items.GOLDEN_HORSE_ARMOR);
+    }
 
     private GeneratedRecipe doltagen(String name, ItemLike item, UnaryOperator<Builder<CrushingRecipe>> trans) {
         return create(Doltagen.rl(name), b -> trans.apply(b).require(item).duration(100));
@@ -134,6 +143,17 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
                 .require(item)
                 .duration(100));
     } private GeneratedRecipe doltagen(Consts.ModResource item, UnaryOperator<Builder<CrushingRecipe>> trans) {return doltagen(item.item(), trans);}
+
+
+
+    private void crushHorseArmor(String name, ItemLike armor, ItemLike material) {
+        doltagen(name, armor, b -> b
+                .duration(200)
+                .output(material, 2)
+                .output(hf, material, 2)
+                .output(hf, Items.LEATHER, 2)
+                .output(qrt, Items.STRING, 2));
+    }
 
 
     private GeneratedRecipe sculkCrush(Item item, float chance, int count) {

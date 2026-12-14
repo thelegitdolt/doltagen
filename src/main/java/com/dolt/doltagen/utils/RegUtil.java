@@ -17,6 +17,13 @@ public class RegUtil {
         } else return null;
     }
 
+    public static Item itemFailHard(ResourceLocation location) {
+        if (BuiltInRegistries.ITEM.keySet().contains(location)) {
+            return BuiltInRegistries.ITEM.get(location);
+        } else throw new IllegalArgumentException("%s not found".formatted(location));
+    }
+
+
     public static Item item(String namespace, String path) {
         return item(ResourceLocation.fromNamespaceAndPath(namespace, path));
     }

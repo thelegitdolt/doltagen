@@ -20,6 +20,7 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import oshi.annotation.concurrent.Immutable;
 
 public class Consts {
+    public static final ModId ARCHITECTS_PALETTE = new ModId("architects_palette");
     public static final ModId AUTUMNITY = new ModId("autumnity");
     public static final ModId ATMOSPHERIC = new ModId("atmospheric");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
@@ -36,6 +37,8 @@ public class Consts {
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
     public static final ModId WINDSWEPT = new ModId("windswept");
+
+    public static final ModResource ALGAL_BLEND = ARCHITECTS_PALETTE.registrableItem("algal_blend");
 
     public static final ModResource VENISON = ENVIRONMENTAL.resource("venison");
     public static final ModResource DUCK = ENVIRONMENTAL.resource("duck");
