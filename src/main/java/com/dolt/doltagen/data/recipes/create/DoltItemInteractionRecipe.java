@@ -2,7 +2,7 @@ package com.dolt.doltagen.data.recipes.create;
 
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.utils.Consts;
-import com.dolt.doltagen.utils.Zipper;
+import com.dolt.doltagen.utils.Zip;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.ItemApplicationRecipeGen;
 import com.simibubi.create.content.kinetics.deployer.ItemApplicationRecipe;
@@ -22,7 +22,7 @@ public class DoltItemInteractionRecipe extends ItemApplicationRecipeGen {
     }
 
     {
-        Zipper.zip("andesite", AllItems.ANDESITE_ALLOY, "copper", Items.COPPER_INGOT, "brass", AllItems.BRASS_INGOT)
+        Zip.of("andesite", AllItems.ANDESITE_ALLOY, "copper", Items.COPPER_INGOT, "brass", AllItems.BRASS_INGOT)
                 .forEach((mat, item) -> {
                     removeRecipe(mat + "_casing_from_wood");
                     removeRecipe(mat + "_casing_from_log");

@@ -53,6 +53,9 @@ public class Consts {
     public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");
     public static final ModResource WARPED_WART = JNE.registrableItem("warped_wart");
     public static final ModResource FOSSIL_FUEL = JNE.registrableItem("fossil_fuel");
+    public static final ModResource STRIDITE = JNE.registrableItem("stridite");
+    public static final ModResource NETHERITE_PLATING = JNE.registrableItem("netherite_plating");
+    public static final ModResource NECROMIUM_PLATING = JNE.registrableItem("necromium_plating");
 
     public static final ModResource YUCCA_GATEAU = ATMOSPHERIC.registrableItem("yucca_gateau");
     public static final ModResource DOLERITE = ATMOSPHERIC.registrableItem("dolerite");
@@ -85,6 +88,8 @@ public class Consts {
     public static final ModResource DARKSLATE = DARKERDEPTHS.registrableItem("darkslate");
     public static final ModResource GRIMESTONE = DARKERDEPTHS.registrableItem("grimestone");
     public static final ModResource GLOW_GRIME = DARKERDEPTHS.registrableItem("glow_grime");
+    public static final ModResource FORSAKEN_BRONZE_INGOT = DARKERDEPTHS.registrableItem("forsaken_bronze_ingot");
+    public static final ModResource FORSAKEN_BRONZE_SCRAP = DARKERDEPTHS.registrableItem("forsaken_bronze_scrap");
 
     public static ResourceLocation speciesAdv(int v, String postfix) {
         return SPECIES.rl("species/v%d/%s".formatted(v, postfix));

@@ -155,7 +155,6 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
                 .output(qrt, Items.STRING, 2));
     }
 
-
     private GeneratedRecipe sculkCrush(Item item, float chance, int count) {
         ResourceLocation name = Doltagen.rl(RegUtil.itemId(item).getPath()).withSuffix("_crush_sculk");
         return create(name, b -> b.require(item).duration(100)
