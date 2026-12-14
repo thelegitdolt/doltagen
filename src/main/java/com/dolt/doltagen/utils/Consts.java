@@ -23,6 +23,7 @@ public class Consts {
     public static final ModId AUTUMNITY = new ModId("autumnity");
     public static final ModId ATMOSPHERIC = new ModId("atmospheric");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
+    public static final ModId CREATE = new ModId("create");
     public static final ModId DARKERDEPTHS = new ModId("darkerdepths");
     public static final ModId DUNGEONSDELIGHT = new ModId("dungeonsdelight");
     public static final ModId DYE_DEPOT = new ModId("dye_depot");
@@ -106,6 +107,11 @@ public class Consts {
         public ModResource resource(String path) {
             return new ModResource(rl(path));
         }
+
+        public Item item(String path) {
+            return RegUtil.item(rl(path));
+        }
+
 
         public AdvancementKey advancement(String category, String name) {
             return new AdvancementKey(this, category, name);
