@@ -20,6 +20,7 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import oshi.annotation.concurrent.Immutable;
 
 public class Consts {
+    public static final ModId AD = new ModId("abnormals_delight");
     public static final ModId ARCHITECTS_PALETTE = new ModId("architects_palette");
     public static final ModId AUTUMNITY = new ModId("autumnity");
     public static final ModId ATMOSPHERIC = new ModId("atmospheric");
@@ -30,6 +31,7 @@ public class Consts {
     public static final ModId DYE_DEPOT = new ModId("dye_depot");
     public static final ModId ENVIRONMENTAL = new ModId("environmental");
     public static final ModId ETCETERA = new ModId("etcetera");
+    public static final ModId FD = new ModId("farmersdelight");
     public static final ModId MINECRAFT = new ModId("minecraft");
     public static final ModId MYNETHERSDELIGHT = new ModId("mynethersdelight");
     public static final ModId JNE = new ModId("netherexp");
