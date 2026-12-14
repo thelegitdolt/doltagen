@@ -59,7 +59,7 @@ public record Zip<K, V>(ArrayList<Pair<K, V>> secretList) {
     }
 
     @SafeVarargs
-    public static <E> ArrayList<E> newArrayList(E... e) {
+    private static <E> ArrayList<E> newArrayList(E... e) {
         return new ArrayList<>(Arrays.asList(e));
     }
 }
