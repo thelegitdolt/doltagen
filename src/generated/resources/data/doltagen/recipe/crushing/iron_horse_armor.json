@@ -2,19 +2,19 @@
   "type": "create:crushing",
   "ingredients": [
     {
-      "item": "minecraft:iron_ingot"
+      "item": "minecraft:iron_horse_armor"
     }
   ],
   "processing_time": 100,
   "results": [
     {
       "count": 2,
-      "id": "minecraft:iron_horse_armor"
+      "id": "minecraft:iron_ingot"
     },
     {
       "chance": 0.5,
       "count": 2,
-      "id": "minecraft:iron_horse_armor"
+      "id": "minecraft:iron_ingot"
     },
     {
       "chance": 0.5,

@@ -128,9 +128,9 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
         CopperUtil.copperRecipe("copper_horse_armor", Items.COPPER_INGOT, CCItems.COPPER_HORSE_ARMOR.asItem(), (name, ing, horseArmor) -> {
             crushHorseArmor(name, horseArmor, ing);
         });
-        crushHorseArmor("silver_horse_armor", CCItems.SILVER_INGOT, CCItems.SILVER_HORSE_ARMOR);
-        crushHorseArmor("iron_horse_armor", Items.IRON_INGOT, Items.IRON_HORSE_ARMOR);
-        crushHorseArmor("gold_horse_armor", Items.GOLD_INGOT, Items.GOLDEN_HORSE_ARMOR);
+        crushHorseArmor("silver_horse_armor", CCItems.SILVER_HORSE_ARMOR, CCItems.SILVER_INGOT);
+        crushHorseArmor("iron_horse_armor", Items.IRON_HORSE_ARMOR, Items.IRON_INGOT);
+        crushHorseArmor("gold_horse_armor", Items.GOLDEN_HORSE_ARMOR, Items.GOLD_INGOT);
     }
 
     private GeneratedRecipe doltagen(String name, ItemLike item, UnaryOperator<Builder<CrushingRecipe>> trans) {

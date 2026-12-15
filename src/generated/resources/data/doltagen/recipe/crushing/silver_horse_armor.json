@@ -2,19 +2,19 @@
   "type": "create:crushing",
   "ingredients": [
     {
-      "item": "caverns_and_chasms:silver_ingot"
+      "item": "caverns_and_chasms:silver_horse_armor"
     }
   ],
   "processing_time": 100,
   "results": [
     {
       "count": 2,
-      "id": "caverns_and_chasms:silver_horse_armor"
+      "id": "caverns_and_chasms:silver_ingot"
     },
     {
       "chance": 0.5,
       "count": 2,
-      "id": "caverns_and_chasms:silver_horse_armor"
+      "id": "caverns_and_chasms:silver_ingot"
     },
     {
       "chance": 0.5,
