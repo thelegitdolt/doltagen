@@ -80,7 +80,7 @@ public class DoltEvents {
 
     private static void copperCopyIron(ItemAttributeModifierEvent event) {
         for (String type : EQUIPMENT_TYPES) {
-            ResourceLocation copper = (type.equals("knife") ? Consts.AD : Consts.CAVERNS_AND_CHASMS).rl("copper_" + type);
+            ResourceLocation copper = Consts.CAVERNS_AND_CHASMS.rl("copper_" + type);
             ResourceLocation itemPath = RegUtil.itemId(event.getItemStack().getItem());
             Item iron = (type.equals("knife") ? Consts.FD : Consts.MINECRAFT).item("iron_" + type);
             if (itemPath.getPath().contains(copper.getPath()) && itemPath.getNamespace().equals(copper.getNamespace())) {
