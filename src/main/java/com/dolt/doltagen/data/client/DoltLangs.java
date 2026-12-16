@@ -2,7 +2,7 @@ package com.dolt.doltagen.data.client;
 
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.data.DoltAdvancements;
-import com.dolt.doltagen.data.DoltRemolders;
+import com.dolt.doltagen.data.remolders.DoltRemolders;
 import com.dolt.doltagen.utils.AdvancementKey;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;

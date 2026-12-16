@@ -47,6 +47,7 @@ public class Consts {
     public static final ModResource TURKEY = AUTUMNITY.resource("turkey");
     public static final ModResource SAUSAGE = MYNETHERSDELIGHT.registrableItem("hoglin_sausage");
     public static final ModResource SNIFFER_SHANK = DUNGEONSDELIGHT.resource("sniffer_shank");
+    public static final ModResource CHERRIES = ENVIRONMENTAL.registrableItem("cherries");
 
     public static final ModResource COTTON_SEEDS = ETCETERA.registrableItem("cotton_seeds");
     public static final ModResource COTTON_FLOWER = ETCETERA.registrableItem("cotton_flower");

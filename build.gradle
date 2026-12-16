@@ -92,6 +92,8 @@ dependencies {
     implementation "maven.modrinth:caverns-and-chasms:${project.cavernschasms}"
     implementation "maven.modrinth:farmers-delight:${project.fd}"
     implementation "maven.modrinth:oreganized:${project.oreganized}"
+    implementation "maven.modrinth:no-mans-land:${project.nml}"
+    implementation "maven.modrinth:biolith:${project.biolith}"
     implementation("com.simibubi.create:create-${minecraft_version}:${project.create}:slim") { transitive = false }
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
     implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")

@@ -1,6 +1,7 @@
 package com.dolt.doltagen.data;
 
 import com.google.common.collect.ImmutableList;
+import com.ibm.icu.text.UFormat;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.data.loot.BlockLootSubProvider;

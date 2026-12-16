@@ -1,6 +1,7 @@
-package com.dolt.doltagen.data;
+package com.dolt.doltagen.data.remolders;
 
 import com.dolt.doltagen.Doltagen;
+import com.dolt.doltagen.data.DoltAdvancements;
 import com.dolt.doltagen.utils.AdvancementKey;
 import com.dolt.doltagen.utils.Consts;
 import com.dolt.doltagen.utils.DoltStringUtil;
@@ -68,6 +69,8 @@ public class DoltRemolders extends RemolderProvider {
         this.changeTitle(ELECTRUM_GEAR);
         this.changeFrame(KILL_MOB_NEAR_SCULK_CATALYST, AdvancementType.GOAL);
     }
+
+
 
     public RemolderProvider.Entry advancement(String name, ResourceLocation... location) {
         String nm = "advancement/" + name;
