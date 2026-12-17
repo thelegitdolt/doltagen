@@ -2,38 +2,38 @@ package com.dolt.doltagen.other.events;
 
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.core.registry.DoltCriteriaTriggers;
+import com.dolt.doltagen.other.DoltTrackedData;
 import com.dolt.doltagen.utils.Consts;
 import com.dolt.doltagen.utils.RegUtil;
 import com.dolt.doltagen.utils.Zip;
-import com.github.alexmodguy.alexscaves.server.item.ACArmorMaterial;
-import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
 import com.github.alexmodguy.alexscaves.server.item.GingerbreadArmorItem;
-import com.simibubi.create.AllItems;
-import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
+import com.teamabnormals.blueprint.common.world.storage.tracking.IDataManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import org.w3c.dom.Attr;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-import java.util.List;
+import java.util.*;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -49,6 +49,54 @@ public class DoltEvents {
             "leggings",
             "sword", "shovel", "pickaxe", "knife", "hoe", "axe");
     public static final List<String> ARMOR_TYPES = List.of("helmet", "chestplate", "leggings", "boots");
+
+
+    @SubscribeEvent
+    public static void warningSign(PlayerEvent.PlayerLoggedInEvent event) {
+        Predicate<Double> isInBound = dubs -> dubs < 3499 && dubs > 2999;
+        boolean playerIsNice = isInBound.test(event.getEntity().getX()) && isInBound.test(event.getEntity().getZ());
+        if (!playerIsNice) {
+
+            MutableComponent warning = Component.literal("Hello! de Rham Cohomology SMP is restricted to the rectangle bounded by " +
+                    "coordinates (3000, 3000), (3500, 3500), (3000, 3500), (3500, 3000). You will be randomly teleported there in %d seconds.".formatted(60));
+            event.getEntity().sendSystemMessage(warning);
+        }
+    }
+
+    @SubscribeEvent
+    public static void whatTheFuck(PlayerTickEvent.Pre event) {
+        Player player = event.getEntity();
+        Predicate<Double> isInBound = dubs -> dubs < 3499 && dubs > 2999;
+        boolean playerIsNice = isInBound.test(player.getX()) && isInBound.test(player.getZ());
+        int kys = ((IDataManager) player).getValue(DoltTrackedData.BROKE_LAW_TIMES);
+        if (playerIsNice) {
+            DoltTrackedData.resetTick(player);
+        } else {
+            int tick = ((IDataManager) player).getValue(DoltTrackedData.TICKS_OUTSIDE_LAW);
+            DoltTrackedData.incrementTick(player);
+            if (kys != -1) {
+                if (tick == 300 && event.getEntity().level().isClientSide) {
+                    String warning = switch (kys) {
+                        case 0, 1, 2 ->
+                                "de Rham Cohomology SMP is currently bounded in the rectangle (3000, 3000), (3500, 3500), (3000, 3500), (3500, 3000)." +
+                                        "You are outside this rectangle. Please return to it before you are teleported back inside.";
+                        case 3 ->
+                                "Thrice times I have warned you. Thrice you defy me. Return to the rectangle, you lost little lamb, if you value the world that which you reside.";
+                        default -> "Ignorance is not a barrier to survival, but arrogance is.";
+                    };
+                    player.sendSystemMessage(Component.literal(warning));
+                }
+            }
+            if (tick == 1200) {
+                UniformInt generator = UniformInt.of(3200, 3300);
+                player.teleportTo(generator.sample(player.getRandom()), 230, generator.sample(player.getRandom()));
+                if (kys != 3) {
+                    player.addEffect(new MobEffectInstance(kys < 3 ? MobEffects.SLOW_FALLING : MobEffects.BLINDNESS, 600));
+                }
+                DoltTrackedData.incrementBrokeLaw(player);
+            }
+        }
+    }
 
     @SubscribeEvent
     public static void sex(BlockEvent.BreakEvent event) {

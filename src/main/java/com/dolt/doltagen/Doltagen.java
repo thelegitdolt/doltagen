@@ -9,6 +9,7 @@ import com.dolt.doltagen.data.recipes.create.*;
 import com.dolt.doltagen.data.remolders.DoltLootDoer;
 import com.dolt.doltagen.data.remolders.DoltRemolders;
 import com.dolt.doltagen.data.tag.*;
+import com.dolt.doltagen.other.DoltTrackedData;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
@@ -36,6 +37,7 @@ public class Doltagen {
         bus.addListener(this::dataSetup);
 
         DoltCriteriaTriggers.TRIGGERS.register(bus);
+        DoltTrackedData.registerTrackedData();
     }
 
     public static ResourceLocation rl(String path) {
