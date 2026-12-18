@@ -62,11 +62,11 @@ Datagen for dolt mod. Not safe for public consumption.
 [[dependencies.${mod_id}]] #optional
     # the modid of the dependency
     modId="neoforge" #mandatory
-    # The type of the dependency. Can be one of "required", "optional", "incompatible" or "discouraged" (case insensitive).
-    # 'required' requires the mod to exist, 'optional' does not
+    # The type of the dependency. Can be one of "optional", "optional", "incompatible" or "discouraged" (case insensitive).
+    # 'optional' requires the mod to exist, 'optional' does not
     # 'incompatible' will prevent the game from loading when the mod exists, and 'discouraged' will show a warning
-    type="required" #mandatory
-    # Optional field describing why the dependency is required or why it is incompatible
+    type="optional" #mandatory
+    # Optional field describing why the dependency is optional or why it is incompatible
     # reason="..."
     # The version range of the dependency
     versionRange="[${neo_version},)" #mandatory
@@ -80,7 +80,7 @@ Datagen for dolt mod. Not safe for public consumption.
 # Here's another dependency
 [[dependencies.${mod_id}]]
     modId="minecraft"
-    type="required"
+    type="optional"
     # This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="${minecraft_version_range}"
     ordering="NONE"
@@ -95,52 +95,52 @@ Datagen for dolt mod. Not safe for public consumption.
 
 [[dependencies.${mod_id}]]
     modId="caverns_and_chasms"
-    type="required"
+    type="optional"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-modId="dungeonsdelight"
-type="required"
-ordering="AFTER"
-side="BOTH"
+    modId="dungeonsdelight"
+    type="optional"
+    ordering="AFTER"
+    side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="architects_palette"
-    type="required"
+    type="optional"
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
     modId="species"
-    type="required"
+    type="optional"
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
     modId="spawn"
-    type="required"
+    type="optional"
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
     modId="atmospheric"
-    type="required"
+    type="optional"
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
     modId="dye_depot"
-    type="required"
+    type="optional"
     ordering="AFTER"
     side="BOTH"
 
 
 [[dependencies.${mod_id}]]
-modId="create"
-type="required"
-ordering="AFTER"
-side="BOTH"
+    modId="create"
+    type="optional"
+    ordering="AFTER"
+    side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="oreganized"
-    type="required"
+    type="optional"
     ordering="AFTER"
     side="BOTH"
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
