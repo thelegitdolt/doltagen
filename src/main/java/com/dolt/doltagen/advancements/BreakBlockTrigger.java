@@ -23,9 +23,10 @@ public class BreakBlockTrigger extends SimpleCriterionTrigger<BreakBlockTrigger.
 
     public void trigger(ServerPlayer player, BlockPos pos) {
         this.trigger(player, trigger -> {
+            boolean hasCorrectTools = player.hasCorrectToolForDrops(player.level().getBlockState(pos), player.level(), pos);
             boolean playerMatch = trigger.player.map(pred -> pred.matches(EntityPredicate.createContext(player, player))).orElse(true);
             boolean blockMatch = trigger.blockPredicate.map(pred -> pred.matches((ServerLevel) player.level(), pos)).orElse(true);
-            return playerMatch && blockMatch;
+            return playerMatch && blockMatch && hasCorrectTools;
         });
     }
 

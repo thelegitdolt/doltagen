@@ -73,7 +73,7 @@ public class DoltEvents {
         } else {
             int tick = ((IDataManager) player).getValue(DoltTrackedData.TICKS_OUTSIDE_LAW);
             DoltTrackedData.incrementTick(player);
-            if (warned && tick == 300 && event.getEntity().level().isClientSide) {
+            if (warned && tick == 300 && !event.getEntity().level().isClientSide) {
                 String warning = "de Rham Cohomology SMP is bounded in the rectangle (3072, 3072), (3584, 3584), (3072, 3584), (3584, 3072)." +
                         "You are outside this rectangle. Return to it before I MAKE you return to it.";
 
