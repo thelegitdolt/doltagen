@@ -120,10 +120,10 @@ public class DoltEvents {
         for (String type : EQUIPMENT_TYPES) {
             ResourceLocation copper = Consts.CAVERNS_AND_CHASMS.rl("copper_" + type);
             ResourceLocation itemPath = RegUtil.itemId(event.getItemStack().getItem());
-            Item iron = (type.equals("knife") ? Consts.FD : Consts.MINECRAFT).item("iron_" + type);
+            ItemStack iron = (type.equals("knife") ? Consts.FD : Consts.MINECRAFT).item("iron_" + type).getDefaultInstance();
             if (itemPath.getPath().contains(copper.getPath()) && itemPath.getNamespace().equals(copper.getNamespace())) {
                 event.clearModifiers();
-                iron.getDefaultAttributeModifiers(iron.getDefaultInstance()).modifiers().forEach(entry ->
+                iron.getAttributeModifiers().modifiers().forEach(entry ->
                         event.addModifier(entry.attribute(), entry.modifier(), entry.slot()));
             }
         }

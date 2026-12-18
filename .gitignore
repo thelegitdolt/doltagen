@@ -6,6 +6,7 @@ build/
 
 
 move.py
+remove.py
 
 ### IntelliJ IDEA ###
 .idea/
