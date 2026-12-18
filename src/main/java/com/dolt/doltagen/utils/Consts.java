@@ -41,6 +41,7 @@ public class Consts {
     public static final ModId WINDSWEPT = new ModId("windswept");
 
     public static final ModResource ALGAL_BLEND = ARCHITECTS_PALETTE.registrableItem("algal_blend");
+    public static final ModResource ENTRAILS = ARCHITECTS_PALETTE.registrableItem("entrails");
 
     public static final ModResource VENISON = ENVIRONMENTAL.resource("venison");
     public static final ModResource DUCK = ENVIRONMENTAL.resource("duck");

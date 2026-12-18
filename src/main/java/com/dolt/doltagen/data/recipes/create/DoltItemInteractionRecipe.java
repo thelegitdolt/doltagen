@@ -27,9 +27,9 @@ public class DoltItemInteractionRecipe extends ItemApplicationRecipeGen {
                     removeRecipe(mat + "_casing_from_wood");
                     removeRecipe(mat + "_casing_from_log");
                     create(mat + "_casing_better", b -> b
-                            .output(Consts.CREATE.item(mat + "_casing"))
+                            .require(ItemTags.PLANKS)
                             .require(item)
-                            .require(ItemTags.PLANKS));
+                            .output(Consts.CREATE.item(mat + "_casing")));
                 });
     }
 

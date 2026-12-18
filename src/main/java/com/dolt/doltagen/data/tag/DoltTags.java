@@ -32,8 +32,14 @@ public class DoltTags {
     }
 
     public static class DamageTypes {
+        public static final TagKey<DamageType> IS_CRUSH = tag("is_crush");
+
         private static TagKey<DamageType> externalDamageTypeTag(String modId, String path) {
             return TagUtil.damageTypeTag(modId, path);
+        }
+
+        private static TagKey<DamageType> tag(String path) {
+            return TagUtil.damageTypeTag(Doltagen.MOD_ID, path);
         }
     }
 

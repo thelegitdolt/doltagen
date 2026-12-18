@@ -2,10 +2,10 @@
   "type": "create:item_application",
   "ingredients": [
     {
-      "item": "minecraft:copper_ingot"
+      "tag": "minecraft:planks"
     },
     {
-      "tag": "minecraft:planks"
+      "item": "minecraft:copper_ingot"
     }
   ],
   "results": [

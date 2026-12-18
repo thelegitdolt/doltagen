@@ -2,10 +2,10 @@
   "type": "create:item_application",
   "ingredients": [
     {
-      "item": "create:andesite_alloy"
+      "tag": "minecraft:planks"
     },
     {
-      "tag": "minecraft:planks"
+      "item": "create:andesite_alloy"
     }
   ],
   "results": [

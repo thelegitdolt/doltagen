@@ -2,10 +2,10 @@
   "type": "create:item_application",
   "ingredients": [
     {
-      "item": "create:brass_ingot"
+      "tag": "minecraft:planks"
     },
     {
-      "tag": "minecraft:planks"
+      "item": "create:brass_ingot"
     }
   ],
   "results": [
