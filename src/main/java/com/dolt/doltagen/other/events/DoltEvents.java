@@ -53,12 +53,11 @@ public class DoltEvents {
 
     @SubscribeEvent
     public static void warningSign(PlayerEvent.PlayerLoggedInEvent event) {
-        Predicate<Double> isInBound = dubs -> dubs < 3499 && dubs > 2999;
+        Predicate<Double> isInBound = dubs -> dubs > 3070 && dubs < 3586;
         boolean playerIsNice = isInBound.test(event.getEntity().getX()) && isInBound.test(event.getEntity().getZ());
         if (!playerIsNice) {
-
             MutableComponent warning = Component.literal("Hello! de Rham Cohomology SMP is restricted to the rectangle bounded by " +
-                    "coordinates (3000, 3000), (3500, 3500), (3000, 3500), (3500, 3000). You will be randomly teleported there in %d seconds.".formatted(60));
+                    "coordinates (3072, 3072), (3584, 3584), (3072, 3584), (3584, 3072). You will be randomly teleported there in %d seconds.".formatted(90));
             event.getEntity().sendSystemMessage(warning);
         }
     }
@@ -66,34 +65,25 @@ public class DoltEvents {
     @SubscribeEvent
     public static void whatTheFuck(PlayerTickEvent.Pre event) {
         Player player = event.getEntity();
-        Predicate<Double> isInBound = dubs -> dubs < 3499 && dubs > 2999;
-        boolean playerIsNice = isInBound.test(player.getX()) && isInBound.test(player.getZ());
-        int kys = ((IDataManager) player).getValue(DoltTrackedData.BROKE_LAW_TIMES);
+        Predicate<Double> isInBound = dubs -> dubs > 3070 && dubs < 3586;
+        boolean playerIsNice = isInBound.test(player.getX()) && isInBound.test(player.getZ()) || player.isSpectator();
+        boolean warned = ((IDataManager) player).getValue(DoltTrackedData.INITIAL);
         if (playerIsNice) {
             DoltTrackedData.resetTick(player);
         } else {
             int tick = ((IDataManager) player).getValue(DoltTrackedData.TICKS_OUTSIDE_LAW);
             DoltTrackedData.incrementTick(player);
-            if (kys != -1) {
-                if (tick == 300 && event.getEntity().level().isClientSide) {
-                    String warning = switch (kys) {
-                        case 0, 1, 2 ->
-                                "de Rham Cohomology SMP is currently bounded in the rectangle (3000, 3000), (3500, 3500), (3000, 3500), (3500, 3000)." +
-                                        "You are outside this rectangle. Please return to it before you are teleported back inside.";
-                        case 3 ->
-                                "Thrice times I have warned you. Thrice you defy me. Return to the rectangle, you lost little lamb, if you value the world that which you reside.";
-                        default -> "Ignorance is not a barrier to survival, but arrogance is.";
-                    };
-                    player.sendSystemMessage(Component.literal(warning));
-                }
+            if (warned && tick == 300 && event.getEntity().level().isClientSide) {
+                String warning = "de Rham Cohomology SMP is bounded in the rectangle (3072, 3072), (3584, 3584), (3072, 3584), (3584, 3072)." +
+                        "You are outside this rectangle. Return to it before I MAKE you return to it.";
+
+                player.sendSystemMessage(Component.literal(warning));
             }
-            if (tick == 1200) {
+            if (tick == 1800) {
                 UniformInt generator = UniformInt.of(3200, 3300);
                 player.teleportTo(generator.sample(player.getRandom()), 230, generator.sample(player.getRandom()));
-                if (kys != 3) {
-                    player.addEffect(new MobEffectInstance(kys < 3 ? MobEffects.SLOW_FALLING : MobEffects.BLINDNESS, 600));
-                }
-                DoltTrackedData.incrementBrokeLaw(player);
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600));
+                DoltTrackedData.markWarned(player);
             }
         }
     }

@@ -9,11 +9,12 @@ import net.minecraft.world.entity.player.Player;
 
 public class DoltTrackedData {
     public static final TrackedData<Integer> TICKS_OUTSIDE_LAW = TrackedData.Builder.create(ByteBufCodecs.INT, () -> -1).enablePersistence().build();
-    public static final TrackedData<Integer> BROKE_LAW_TIMES = TrackedData.Builder.create(ByteBufCodecs.INT, () -> -1).enablePersistence().build();
+    public static final TrackedData<Boolean> INITIAL = TrackedData.Builder.create(ByteBufCodecs.BOOL, () -> false).enablePersistence().build();
+
 
     public static void registerTrackedData() {
         TrackedDataManager.INSTANCE.registerData(Doltagen.rl("last_broke_law"), TICKS_OUTSIDE_LAW);
-        TrackedDataManager.INSTANCE.registerData(Doltagen.rl("broke_law_times"), BROKE_LAW_TIMES);
+        TrackedDataManager.INSTANCE.registerData(Doltagen.rl("just_joined"), INITIAL);
     }
 
     public static void incrementTick(Player player) {
@@ -22,12 +23,10 @@ public class DoltTrackedData {
         data.setValue(TICKS_OUTSIDE_LAW, hi + 1);
     }
 
-    public static void incrementBrokeLaw(Player player) {
+    public static void markWarned(Player player) {
         IDataManager data = (IDataManager) player;
-        int hi = data.getValue(BROKE_LAW_TIMES);
-        data.setValue(BROKE_LAW_TIMES, hi + 1);
+        data.setValue(INITIAL, true);
     }
-
 
     public static void resetTick(Player player) {
         IDataManager data = (IDataManager) player;
