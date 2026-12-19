@@ -50,44 +50,6 @@ public class DoltEvents {
             "sword", "shovel", "pickaxe", "knife", "hoe", "axe");
     public static final List<String> ARMOR_TYPES = List.of("helmet", "chestplate", "leggings", "boots");
 
-
-    @SubscribeEvent
-    public static void warningSign(PlayerEvent.PlayerLoggedInEvent event) {
-        Predicate<Double> isInBound = dubs -> dubs > 3070 && dubs < 3586;
-        boolean playerIsNice = isInBound.test(event.getEntity().getX()) && isInBound.test(event.getEntity().getZ());
-        if (!playerIsNice) {
-            MutableComponent warning = Component.literal("Hello! de Rham Cohomology SMP is restricted to the rectangle bounded by " +
-                    "coordinates (3072, 3072), (3584, 3584), (3072, 3584), (3584, 3072). You will be randomly teleported there in %d seconds.".formatted(90));
-            event.getEntity().sendSystemMessage(warning);
-        }
-    }
-
-    @SubscribeEvent
-    public static void whatTheFuck(PlayerTickEvent.Pre event) {
-        Player player = event.getEntity();
-        Predicate<Double> isInBound = dubs -> dubs > 3070 && dubs < 3586;
-        boolean playerIsNice = isInBound.test(player.getX()) && isInBound.test(player.getZ()) || player.isSpectator();
-        boolean warned = ((IDataManager) player).getValue(DoltTrackedData.INITIAL);
-        if (playerIsNice) {
-            DoltTrackedData.resetTick(player);
-        } else {
-            int tick = ((IDataManager) player).getValue(DoltTrackedData.TICKS_OUTSIDE_LAW);
-            DoltTrackedData.incrementTick(player);
-            if (warned && tick == 300 && !event.getEntity().level().isClientSide) {
-                String warning = "de Rham Cohomology SMP is bounded in the rectangle (3072, 3072), (3584, 3584), (3072, 3584), (3584, 3072)." +
-                        "You are outside this rectangle. Return to it before I MAKE you return to it.";
-
-                player.sendSystemMessage(Component.literal(warning));
-            }
-            if (tick == 1800) {
-                UniformInt generator = UniformInt.of(3200, 3300);
-                player.teleportTo(generator.sample(player.getRandom()), 230, generator.sample(player.getRandom()));
-                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600));
-                DoltTrackedData.markWarned(player);
-            }
-        }
-    }
-
     @SubscribeEvent
     public static void sex(BlockEvent.BreakEvent event) {
         if (event.getPlayer() instanceof ServerPlayer player) {
