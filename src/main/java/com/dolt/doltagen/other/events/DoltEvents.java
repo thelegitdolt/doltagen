@@ -2,38 +2,31 @@ package com.dolt.doltagen.other.events;
 
 import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.core.registry.DoltCriteriaTriggers;
-import com.dolt.doltagen.other.DoltTrackedData;
 import com.dolt.doltagen.utils.Consts;
 import com.dolt.doltagen.utils.RegUtil;
 import com.dolt.doltagen.utils.Zip;
+import com.farcr.nomansland.common.registry.blocks.NMLBlocks;
 import com.github.alexmodguy.alexscaves.server.item.GingerbreadArmorItem;
-import com.teamabnormals.blueprint.common.world.storage.tracking.IDataManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-import java.util.*;
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -55,6 +48,20 @@ public class DoltEvents {
         if (event.getPlayer() instanceof ServerPlayer player) {
             BlockPos pos = event.getPos();
             DoltCriteriaTriggers.BREAK_BLOCK.get().trigger(player, pos);
+        }
+    }
+
+    @SubscribeEvent
+    public static void changeNMLPineState(BlockEvent.BlockToolModificationEvent event) {
+        BlockState state = event.getState();
+        if (event.getItemAbility() == ItemAbilities.AXE_STRIP) {
+            if (state.is(NMLBlocks.PINE.log())) {
+                event.setFinalState(Consts.STRIPPED_PINE_LOG.block().defaultBlockState());
+            } else if (state.is(NMLBlocks.PINE.wood())) {
+                event.setFinalState(Consts.STRIPPED_PINE_WOOD.block().defaultBlockState());
+            } else if (RegUtil.blockId(state.getBlock()).equals(Consts.NML.everycomp("q", "pine_post").loc())) {
+                event.setFinalState(Consts.WINDSWEPT.everycomp("q", "pine_post").block().defaultBlockState());
+            }
         }
     }
 

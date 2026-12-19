@@ -1,13 +1,10 @@
 package com.dolt.doltagen.utils;
 
 import com.dolt.doltagen.data.DummyItemsRegistry;
-import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -17,7 +14,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
-import oshi.annotation.concurrent.Immutable;
 
 public class Consts {
     public static final ModId AD = new ModId("abnormals_delight");
@@ -31,9 +27,11 @@ public class Consts {
     public static final ModId DYE_DEPOT = new ModId("dye_depot");
     public static final ModId ENVIRONMENTAL = new ModId("environmental");
     public static final ModId ETCETERA = new ModId("etcetera");
+    public static final ModId EVERYCOMP = new ModId("everycomp");
     public static final ModId FD = new ModId("farmersdelight");
     public static final ModId MINECRAFT = new ModId("minecraft");
     public static final ModId MYNETHERSDELIGHT = new ModId("mynethersdelight");
+    public static final ModId NML = new ModId("nomansland");
     public static final ModId JNE = new ModId("netherexp");
     public static final ModId OREGANIZED = new ModId("oreganized");
     public static final ModId SPAWN = new ModId("spawn");
@@ -69,6 +67,8 @@ public class Consts {
     public static final ModResource MUSIC_DISC_SLABRAVE = ENVIRONMENTAL.registrableItem("music_disc_slabrave");
 
     public static final ModResource SHALE = WINDSWEPT.registrableItem("shale");
+    public static final ModResource STRIPPED_PINE_LOG = WINDSWEPT.registrableItem("stripped_pine_log");
+    public static final ModResource STRIPPED_PINE_WOOD = WINDSWEPT.registrableItem("stripped_pine_wood");
 
     public static final ModResource ROSE_DYE = DYE_DEPOT.registrableItem("rose_dye");
     public static final ModResource MAROON_DYE = DYE_DEPOT.registrableItem("maroon_dye");
@@ -120,8 +120,16 @@ public class Consts {
             return new ModResource(rl(path));
         }
 
+        public ModResource everycomp(String pre, String path) {
+            return Consts.EVERYCOMP.resource("%s/%s/%s".formatted(pre, id, path));
+        }
+
         public Item item(String path) {
             return RegUtil.item(rl(path));
+        }
+
+        public Block block(String path) {
+            return RegUtil.block(rl(path));
         }
 
 
