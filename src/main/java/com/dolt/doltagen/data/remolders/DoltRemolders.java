@@ -29,6 +29,14 @@ public class DoltRemolders extends RemolderProvider {
         registerAdvancementRemolders(provider);
     }
 
+    public static final AdvancementKey QUARTZ_LIKES = Consts.SUBTERROUS.advancement("obtain_geode_crystals");
+    public static final AdvancementKey ENTER_ROOTWOOD_THICKET = Consts.SUBTERROUS.advancement("enter_rootwood_thicket");
+    public static final AdvancementKey ENTER_REDSTONE_CAVES = Consts.SUBTERROUS.advancement("enter_redstone_caves");
+    public static final AdvancementKey ENTER_DWELLING = Consts.SUBTERROUS.advancement("enter_dwelling");
+    public static final AdvancementKey CLAD_TOOL = Consts.SUBTERROUS.advancement("clad_tool");
+    public static final AdvancementKey THROWING_PICK = Consts.SUBTERROUS.advancement("throw_throwing_pick_above");
+
+
     public static final AdvancementKey LEAD_TO_DUST = Consts.OREGANIZED.advancement("story", "lead_to_dust");
     public static final AdvancementKey ELECTRUM_GEAR = Consts.OREGANIZED.advancement("story", "electrum_gear");
     public static final AdvancementKey TERMINAL_VELOCITY = Consts.OREGANIZED.advancement("adventure", "terminal_velocity");
@@ -50,11 +58,13 @@ public class DoltRemolders extends RemolderProvider {
 
 
         this.advancement("new_mining_tab",
+                QUARTZ_LIKES.loc(), ENTER_DWELLING.loc(), ENTER_ROOTWOOD_THICKET.loc(), ENTER_REDSTONE_CAVES.loc(), CLAD_TOOL.loc(), THROWING_PICK.loc(),
                 Consts.CAVERNS_AND_CHASMS.rl("adventure/smelt_copper"),
                 LEAD_TO_DUST.loc(),
                 Consts.CAVERNS_AND_CHASMS.rl("adventure/copy_music_disc"),
                 Consts.speciesAdv(1, "break_limpet"),
                 Consts.MINECRAFT.rl("nether/obtain_ancient_debris")
+
         ).remolder(mining);
 
         this.advancement("tin_stuff", Consts.CAVERNS_AND_CHASMS.rl("adventure/find_monolith")).remolder(tin);

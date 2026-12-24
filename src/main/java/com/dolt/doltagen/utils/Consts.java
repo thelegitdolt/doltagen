@@ -36,6 +36,7 @@ public class Consts {
     public static final ModId OREGANIZED = new ModId("oreganized");
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
+    public static final ModId SUBTERROUS = new ModId("subterrous");
     public static final ModId WINDSWEPT = new ModId("windswept");
 
     public static final ModResource ALGAL_BLEND = ARCHITECTS_PALETTE.registrableItem("algal_blend");
@@ -135,6 +136,9 @@ public class Consts {
             return RegUtil.block(rl(path));
         }
 
+        public AdvancementKey advancement(String name) {
+            return new AdvancementKey(this, "", name);
+        }
 
         public AdvancementKey advancement(String category, String name) {
             return new AdvancementKey(this, category, name);
