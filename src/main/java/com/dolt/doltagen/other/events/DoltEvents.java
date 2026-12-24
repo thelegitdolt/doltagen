@@ -9,12 +9,15 @@ import com.farcr.nomansland.common.registry.blocks.NMLBlocks;
 import com.github.alexmodguy.alexscaves.server.item.GingerbreadArmorItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -26,6 +29,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.List;
@@ -73,6 +77,27 @@ public class DoltEvents {
             newState = toCopy.hasProperty(prop) ? newState.setValue(prop, toCopy.getValue(prop)) : newState;
         }
         return newState;
+    }
+
+    @SubscribeEvent
+    private static void changeDefaultItemProperties(ModifyDefaultComponentsEvent event) {
+        int[] numbers = {1, 1, 1, 1, 2, 3, 3, 4, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11};
+
+        for (Item item : BuiltInRegistries.ITEM.stream().toList()) {
+            FoodProperties food = item.getDefaultInstance().get(DataComponents.FOOD);
+            if (food != null) {
+                int nut = food.nutrition();
+                if (nut > 0 && nut <= 21) {
+                    event.modify(item, builder -> {
+                        builder.set(DataComponents.FOOD, copyWithNutrition(food, numbers[nut - 1]));
+                    });
+                }
+            }
+        }
+    }
+
+    private static FoodProperties copyWithNutrition(FoodProperties properties, int newNut) {
+        return new FoodProperties(newNut, properties.saturation(), properties.canAlwaysEat(), properties.eatSeconds(), properties.usingConvertsTo(), properties.effects());
     }
 
     @SubscribeEvent
