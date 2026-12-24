@@ -32,7 +32,7 @@ public class DoltLootModifiers extends GlobalLootModifierProvider {
     protected void start() {
         this.add("villager_drop_entrails", addItemOnKnifeKill(Consts.ENTRAILS.item(),EntityType.VILLAGER));
         this.add("zombitos_drop_canvas", addItemOn(ModItems.CANVAS.get(), 0.10f,
-                array(Consts.CHILLED.loc()), array(EntityType.ZOMBIE, EntityType.HUSK)));
+                array(Consts.CHILLED.loc()), array(EntityType.ZOMBIE, EntityType.HUSK, EntityType.ZOMBIE_VILLAGER)));
     }
 
     @SafeVarargs
