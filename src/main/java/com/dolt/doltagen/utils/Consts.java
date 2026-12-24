@@ -66,6 +66,8 @@ public class Consts {
     public static final ModResource SLABFISH = ENVIRONMENTAL.registrableEntity("slabfish");
     public static final ModResource MUSIC_DISC_SLABRAVE = ENVIRONMENTAL.registrableItem("music_disc_slabrave");
 
+    public static final ModResource CHILLED = WINDSWEPT.resource("chilled");
+
     public static final ModResource SHALE = WINDSWEPT.registrableItem("shale");
     public static final ModResource STRIPPED_PINE_LOG = WINDSWEPT.registrableItem("stripped_pine_log");
     public static final ModResource STRIPPED_PINE_WOOD = WINDSWEPT.registrableItem("stripped_pine_wood");
@@ -94,6 +96,7 @@ public class Consts {
     public static final ModResource GLOW_GRIME = DARKERDEPTHS.registrableItem("glow_grime");
     public static final ModResource FORSAKEN_BRONZE_INGOT = DARKERDEPTHS.registrableItem("forsaken_bronze_ingot");
     public static final ModResource FORSAKEN_BRONZE_SCRAP = DARKERDEPTHS.registrableItem("forsaken_bronze_scrap");
+
 
     public static ResourceLocation speciesAdv(int v, String postfix) {
         return SPECIES.rl("species/v%d/%s".formatted(v, postfix));

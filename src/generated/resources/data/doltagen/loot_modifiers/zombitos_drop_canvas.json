@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:add_item",
+  "conditions": [
+    {
+      "condition": "doltagen:matches_id",
+      "id": [
+        "windswept:chilled"
+      ]
+    },
+    {
+      "chance": 0.1,
+      "condition": "doltagen:random"
+    }
+  ],
+  "item": "farmersdelight:canvas"
+}

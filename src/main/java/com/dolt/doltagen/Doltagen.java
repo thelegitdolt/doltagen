@@ -1,7 +1,8 @@
 package com.dolt.doltagen;
 
+import com.dolt.doltagen.core.data.DoltLootModifiers;
 import com.dolt.doltagen.core.registry.DoltCriteriaTriggers;
-import com.dolt.doltagen.core.registry.DoltLootModifiers;
+import com.dolt.doltagen.core.registry.DoltLootConditions;
 import com.dolt.doltagen.data.DoltAdvancements;
 import com.dolt.doltagen.data.DoltRecipes;
 import com.dolt.doltagen.data.client.DoltLangs;
@@ -38,6 +39,7 @@ public class Doltagen {
         bus.addListener(this::dataSetup);
 
         DoltCriteriaTriggers.TRIGGERS.register(bus);
+        DoltLootConditions.LOOT_CONDITIONS.register(bus);
         DoltTrackedData.registerTrackedData();
     }
 

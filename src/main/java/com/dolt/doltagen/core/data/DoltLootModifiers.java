@@ -1,9 +1,12 @@
-package com.dolt.doltagen.core.registry;
+package com.dolt.doltagen.core.data;
 
 import com.dolt.doltagen.Doltagen;
+import com.dolt.doltagen.common.loot.EntityIDCondition;
+import com.dolt.doltagen.common.loot.RandomCondition;
 import com.dolt.doltagen.data.tag.DoltTags;
 import com.dolt.doltagen.utils.Consts;
 import net.minecraft.advancements.critereon.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -14,6 +17,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyC
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import vectorwing.farmersdelight.common.loot.modifier.AddItemModifier;
+import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.ArrayList;
@@ -27,6 +31,19 @@ public class DoltLootModifiers extends GlobalLootModifierProvider {
     @Override
     protected void start() {
         this.add("villager_drop_entrails", addItemOnKnifeKill(Consts.ENTRAILS.item(),EntityType.VILLAGER));
+        this.add("zombitos_drop_canvas", addItemOn(ModItems.CANVAS.get(), 0.10f,
+                array(Consts.CHILLED.loc()), array(EntityType.ZOMBIE, EntityType.HUSK)));
+    }
+
+    @SafeVarargs
+    private static <E> E[] array(E... e) { return e; }
+
+    private AddItemModifier addItemOn(Item item, float chance, ResourceLocation[] locations, EntityType<?>[] entities) {
+        LootItemCondition[] entityConditions = new LootItemCondition[]{
+                EntityIDCondition.of(locations), new RandomCondition(chance)
+        };
+        return new AddItemModifier(entityConditions, item, 1);
+
     }
 
     private AddItemModifier addItemOnKnifeKill(Item item, EntityType<?>... entity) {

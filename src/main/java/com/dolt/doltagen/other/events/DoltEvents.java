@@ -19,7 +19,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -56,13 +58,21 @@ public class DoltEvents {
         BlockState state = event.getState();
         if (event.getItemAbility() == ItemAbilities.AXE_STRIP) {
             if (state.is(NMLBlocks.PINE.log())) {
-                event.setFinalState(Consts.STRIPPED_PINE_LOG.block().defaultBlockState());
+                event.setFinalState(copyStates(Consts.STRIPPED_PINE_LOG.block(), state));
             } else if (state.is(NMLBlocks.PINE.wood())) {
-                event.setFinalState(Consts.STRIPPED_PINE_WOOD.block().defaultBlockState());
+                event.setFinalState(copyStates(Consts.STRIPPED_PINE_WOOD.block(), state));
             } else if (RegUtil.blockId(state.getBlock()).equals(Consts.NML.everycomp("q", "pine_post").loc())) {
-                event.setFinalState(Consts.WINDSWEPT.everycomp("q", "pine_post").block().defaultBlockState());
+                event.setFinalState(copyStates(Consts.WINDSWEPT.everycomp("q", "stripped_pine_post").block(), state));
             }
         }
+    }
+
+    public static BlockState copyStates(Block block, BlockState toCopy) {
+        BlockState newState = block.defaultBlockState();
+        for(Property prop : newState.getProperties()) {
+            newState = toCopy.hasProperty(prop) ? newState.setValue(prop, toCopy.getValue(prop)) : newState;
+        }
+        return newState;
     }
 
     @SubscribeEvent
