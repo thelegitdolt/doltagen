@@ -122,7 +122,12 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
             ZINC_ORE = oreCrush(AllBlocks.ZINC_ORE, AllItems.RAW_ZINC, Items.STONE, 3),
             DEEPSLATE_ZINC_ORE = oreCrush(AllBlocks.DEEPSLATE_ZINC_ORE, AllItems.RAW_ZINC, Items.DEEPSLATE, 3),
             LEAD_ORE = oreCrush(PlumbumBlocks.LEAD_ORE, PlumbumItems.RAW_LEAD, Items.STONE, 3),
-            DEEPSLATE_LEAD_ORE = oreCrush(PlumbumBlocks.DEEPSLATE_LEAD_ORE, PlumbumItems.RAW_LEAD, Items.DEEPSLATE, 3);
+            DEEPSLATE_LEAD_ORE = oreCrush(PlumbumBlocks.DEEPSLATE_LEAD_ORE, PlumbumItems.RAW_LEAD, Items.DEEPSLATE, 3),
+    // dye stuff
+    ORANGE = doltagen("orange_to_dye_crush", Consts.ORANGE, b -> b
+            .output(Items.ORANGE_DYE)),
+    BLOOD_ORANGE = doltagen("blood_orange_to_dye_crush", Consts.BLOOD_ORANGE, b -> b
+            .output(Consts.MAROON_DYE.item()));
 
     {
         CopperUtil.copperRecipe("copper_horse_armor", Items.COPPER_INGOT, CCItems.COPPER_HORSE_ARMOR.asItem(), (name, ing, horseArmor) -> {
@@ -135,7 +140,7 @@ public class DoltCrushingRecipes extends CrushingRecipeGen {
 
     private GeneratedRecipe doltagen(String name, ItemLike item, UnaryOperator<Builder<CrushingRecipe>> trans) {
         return create(Doltagen.rl(name), b -> trans.apply(b).require(item).duration(100));
-    } private GeneratedRecipe doltagen(String name, Consts.ModResource item, UnaryOperator<Builder<CrushingRecipe>> trans) {return create(Doltagen.rl(name), b -> b.require(item.item()).duration(100));}
+    } private GeneratedRecipe doltagen(String name, Consts.ModResource item, UnaryOperator<Builder<CrushingRecipe>> trans) {return create(Doltagen.rl(name), b -> trans.apply(b).require(item.item()).duration(100));}
 
     private GeneratedRecipe doltagen(ItemLike item, UnaryOperator<Builder<CrushingRecipe>> trans) {
         ResourceLocation name = Doltagen.rl(RegUtil.itemId(item.asItem()).getPath()).withSuffix("_crush_cool");

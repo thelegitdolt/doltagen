@@ -34,6 +34,7 @@ public class DoltRemolders extends RemolderProvider {
     public static final AdvancementKey ENTER_REDSTONE_CAVES = Consts.SUBTERROUS.advancement("enter_redstone_caves");
     public static final AdvancementKey ENTER_DWELLING = Consts.SUBTERROUS.advancement("enter_dwelling");
     public static final AdvancementKey CLAD_TOOL = Consts.SUBTERROUS.advancement("clad_tool");
+    public static final AdvancementKey OBTAIN_RAW_WOLFRAM = Consts.SUBTERROUS.advancement("obtain_raw_wolfram");
     public static final AdvancementKey THROWING_PICK = Consts.SUBTERROUS.advancement("throw_throwing_pick_above");
 
 
@@ -58,7 +59,7 @@ public class DoltRemolders extends RemolderProvider {
 
 
         this.advancement("new_mining_tab",
-                QUARTZ_LIKES.loc(), ENTER_DWELLING.loc(), ENTER_ROOTWOOD_THICKET.loc(), ENTER_REDSTONE_CAVES.loc(), CLAD_TOOL.loc(), THROWING_PICK.loc(),
+                QUARTZ_LIKES.loc(), ENTER_DWELLING.loc(), ENTER_ROOTWOOD_THICKET.loc(), ENTER_REDSTONE_CAVES.loc(), CLAD_TOOL.loc(), THROWING_PICK.loc(), OBTAIN_RAW_WOLFRAM.loc(),
                 Consts.CAVERNS_AND_CHASMS.rl("adventure/smelt_copper"),
                 LEAD_TO_DUST.loc(),
                 Consts.CAVERNS_AND_CHASMS.rl("adventure/copy_music_disc"),

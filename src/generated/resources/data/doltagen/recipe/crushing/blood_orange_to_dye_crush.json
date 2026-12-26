@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "atmospheric:blood_orange"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "dye_depot:maroon_dye"
+    }
+  ]
+}

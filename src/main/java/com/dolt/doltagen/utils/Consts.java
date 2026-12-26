@@ -61,6 +61,8 @@ public class Consts {
     public static final ModResource NECROMIUM_PLATING = JNE.registrableItem("necromium_plating");
 
     public static final ModResource YUCCA_GATEAU = ATMOSPHERIC.registrableItem("yucca_gateau");
+    public static final ModResource ORANGE = ATMOSPHERIC.registrableItem("orange");
+    public static final ModResource BLOOD_ORANGE = ATMOSPHERIC.registrableItem("blood_orange");
     public static final ModResource DOLERITE = ATMOSPHERIC.registrableItem("dolerite");
     public static final ModResource CARMINE_HUSK = ATMOSPHERIC.registrableItem("carmine_husk");
 
