@@ -1,8 +1,9 @@
 package com.dolt.doltagen;
 
-import com.dolt.doltagen.core.data.DoltLootModifiers;
+import com.dolt.doltagen.core.data.DoltLootModifiersGen;
 import com.dolt.doltagen.core.registry.DoltCriteriaTriggers;
 import com.dolt.doltagen.core.registry.DoltLootConditions;
+import com.dolt.doltagen.core.registry.DoltLootModifiers;
 import com.dolt.doltagen.data.DoltAdvancements;
 import com.dolt.doltagen.data.DoltRecipes;
 import com.dolt.doltagen.data.client.DoltLangs;
@@ -40,6 +41,7 @@ public class Doltagen {
 
         DoltCriteriaTriggers.TRIGGERS.register(bus);
         DoltLootConditions.LOOT_CONDITIONS.register(bus);
+        DoltLootModifiers.LOOT_MODIFIERS.register(bus);
         DoltTrackedData.registerTrackedData();
     }
 
@@ -69,7 +71,7 @@ public class Doltagen {
         dataGen.addProvider(includeServer, new DoltItemTags(event, taggies));
         dataGen.addProvider(includeServer, new DoltDamageTypeTags(event));
         dataGen.addProvider(includeServer, new DoltEntityTags(event));
-        dataGen.addProvider(includeServer, new DoltLootModifiers(event));
+        dataGen.addProvider(includeServer, new DoltLootModifiersGen(event));
         dataGen.addProvider(includeServer, new DoltDataMapsProvider(event));
         dataGen.addProvider(includeServer, new DoltRemolders(event));
 

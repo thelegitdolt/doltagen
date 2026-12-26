@@ -1,7 +1,8 @@
 {
   "entries": [
     "doltagen:villager_drop_entrails",
-    "doltagen:zombitos_drop_canvas"
+    "doltagen:zombitos_drop_canvas",
+    "doltagen:cherry_stuff_stop"
   ],
   "replace": false
 }

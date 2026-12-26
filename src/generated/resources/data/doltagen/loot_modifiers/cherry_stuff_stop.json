@@ -1,0 +1,16 @@
+{
+  "type": "doltagen:randomly_remove_items",
+  "chance": 0.5,
+  "conditions": [
+    {
+      "blocks": [
+        "minecraft:cherry_leaves",
+        "nomansland:pale_cherry_leaves"
+      ],
+      "condition": "dolt_mod_how:trichotomy"
+    }
+  ],
+  "itemPredicate": {
+    "items": "environmental:cherries"
+  }
+}
