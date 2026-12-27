@@ -94,6 +94,7 @@ dependencies {
     implementation "maven.modrinth:oreganized:${project.oreganized}"
     implementation "maven.modrinth:no-mans-land:${project.nml}"
     implementation "maven.modrinth:biolith:${project.biolith}"
+    implementation "maven.modrinth:emi:${project.emi}"
     implementation "maven.modrinth:dolt-mod-how:${project.dmh}"
     implementation("com.simibubi.create:create-${minecraft_version}:${project.create}:slim") { transitive = false }
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
