@@ -51,7 +51,6 @@ public class Consts {
 
     public static final ModResource COTTON_SEEDS = ETCETERA.registrableItem("cotton_seeds");
 
-    public static final ModResource COPPER_PLATE = CREATE.resource("copper_plate");
     public static final ModResource COTTON_FLOWER = ETCETERA.registrableItem("cotton_flower");
 
     public static final ModResource SEAHORSE_BUCKET = SPAWN.registrableItem("seahorse_bucket");

@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "doltagen.refmap.json",
   "mixins": [
+    "CCTiersMixin",
     "PathMakingEventsMixin"
   ],
   "client": [
