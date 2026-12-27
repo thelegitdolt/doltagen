@@ -2,10 +2,27 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'net.neoforged.gradle.userdev' version '7.1.39'
+    id "me.modmuss50.mod-publish-plugin" version "2.2.1"
 }
 
 tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
+}
+
+
+publishMods {
+    file = jar.archiveFile
+    changelog = providers.fileContents(layout.projectDirectory.file("changelogs.md")).asText
+    type = STABLE
+    modLoaders.add("neoforge")
+    version = mod_version
+    displayName = "${mod_name} ${minecraft_version} - ${mod_version}"
+    modrinth {
+        projectId = modrinth_id
+        accessToken = providers.gradleProperty("MODRINTH_TOKEN")
+        minecraftVersions.add(minecraft_version)
+        requires("blueprint", "farmers-delight", "caverns-and-chasms", "quark", "no-mans-land", "organized", "emi", "subterrous", "farmers-respite-unofficial-port", "neapolitan", "my-nethers-delight", "abnormals-delight", "brewin-and-chewin", "supplementaries", "create")
+    }
 }
 
 version = mod_version
