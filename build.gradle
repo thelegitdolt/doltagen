@@ -21,7 +21,7 @@ publishMods {
         projectId = modrinth_id
         accessToken = providers.gradleProperty("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
-        requires("blueprint", "farmers-delight", "caverns-and-chasms", "quark", "no-mans-land", "organized", "emi", "subterrous", "farmers-respite-unofficial-port", "neapolitan", "my-nethers-delight", "abnormals-delight", "brewin-and-chewin", "supplementaries", "create")
+        requires("blueprint", "farmers-delight", "caverns-and-chasms", "quark", "no-mans-land", "oreganized", "emi", "subterrous", "farmers-respite-unofficial-port", "neapolitan", "my-nethers-delight", "abnormals-delight", "brewin-and-chewin", "supplementaries", "create")
     }
 }
 
