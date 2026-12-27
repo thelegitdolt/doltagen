@@ -24,6 +24,7 @@ public class DoltLangs extends LanguageProvider {
         remoldedAdvDesc(DoltRemolders.UPGRADE_TOOLS, "Construct your first ever pickaxe with no other possible pickaxes to make beforehand");
         remoldedAdv(DoltRemolders.MINE_STONE, "Rock & Stone", "Mine a stone block with your bare hands");
         remoldedAdvTitle(DoltRemolders.ELECTRUM_GEAR, "Electrumman Adventures");
+        remoldedAdvTitle(DoltRemolders.SMELT_COPPER, "Cop a Feel");
     }
 
     private void remoldedAdv(AdvancementKey key, String title, String desc) {

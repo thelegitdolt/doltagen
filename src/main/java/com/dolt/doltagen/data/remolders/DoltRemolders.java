@@ -37,6 +37,7 @@ public class DoltRemolders extends RemolderProvider {
     public static final AdvancementKey OBTAIN_RAW_WOLFRAM = Consts.SUBTERROUS.advancement("obtain_raw_wolfram");
     public static final AdvancementKey THROWING_PICK = Consts.SUBTERROUS.advancement("throw_throwing_pick_above");
 
+    public static final AdvancementKey SMELT_COPPER = Consts.CAVERNS_AND_CHASMS.advancement("adventure", "smelt_copper");
 
     public static final AdvancementKey LEAD_TO_DUST = Consts.OREGANIZED.advancement("story", "lead_to_dust");
     public static final AdvancementKey ELECTRUM_GEAR = Consts.OREGANIZED.advancement("story", "electrum_gear");
@@ -78,6 +79,7 @@ public class DoltRemolders extends RemolderProvider {
         this.changeDesc(UPGRADE_TOOLS);
         this.changeTitleDescFrame(MINE_STONE, Items.STONE);
         this.changeTitle(ELECTRUM_GEAR);
+        this.changeTitle(SMELT_COPPER);
         this.changeFrame(KILL_MOB_NEAR_SCULK_CATALYST, AdvancementType.GOAL);
     }
 
