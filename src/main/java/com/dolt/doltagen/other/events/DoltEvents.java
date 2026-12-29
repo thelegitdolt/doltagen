@@ -1,13 +1,13 @@
 package com.dolt.doltagen.other.events;
 
 import com.dolt.doltagen.Doltagen;
+import com.dolt.doltagen.consts.AtmItems;
 import com.dolt.doltagen.core.registry.DoltCriteriaTriggers;
 import com.dolt.doltagen.utils.Consts;
 import com.dolt.doltagen.utils.RegUtil;
 import com.dolt.doltagen.utils.Zip;
 import com.farcr.nomansland.common.registry.blocks.NMLBlocks;
 import com.github.alexmodguy.alexscaves.server.item.GingerbreadArmorItem;
-import com.teamabnormals.caverns_and_chasms.core.other.CCTiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -21,7 +21,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -37,6 +36,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
 
 import static com.simibubi.create.AllBlocks.NETHERITE_BACKTANK;
 import static com.simibubi.create.AllItems.NETHERITE_DIVING_BOOTS;
@@ -79,27 +79,6 @@ public class DoltEvents {
             newState = toCopy.hasProperty(prop) ? newState.setValue(prop, toCopy.getValue(prop)) : newState;
         }
         return newState;
-    }
-
-    @SubscribeEvent
-    private static void changeDefaultItemProperties(ModifyDefaultComponentsEvent event) {
-        int[] numbers = {1, 1, 1, 1, 2, 3, 3, 4, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11};
-
-        for (Item item : BuiltInRegistries.ITEM.stream().toList()) {
-            FoodProperties food = item.getDefaultInstance().get(DataComponents.FOOD);
-            if (food != null) {
-                int nut = food.nutrition();
-                if (nut > 0 && nut <= 21) {
-                    event.modify(item, builder -> {
-                        builder.set(DataComponents.FOOD, copyWithNutrition(food, numbers[nut - 1]));
-                    });
-                }
-            }
-        }
-    }
-
-    private static FoodProperties copyWithNutrition(FoodProperties properties, int newNut) {
-        return new FoodProperties(newNut, properties.saturation(), properties.canAlwaysEat(), properties.eatSeconds(), properties.usingConvertsTo(), properties.effects());
     }
 
     @SubscribeEvent
