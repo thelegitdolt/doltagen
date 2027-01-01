@@ -20,6 +20,7 @@ public class Consts {
     public static final ModId ARCHITECTS_PALETTE = new ModId("architects_palette");
     public static final ModId AUTUMNITY = new ModId("autumnity");
     public static final ModId ATMOSPHERIC = new ModId("atmospheric");
+    public static final ModId BnC = new ModId("brewinandchewin");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
     public static final ModId CREATE = new ModId("create");
     public static final ModId DARKERDEPTHS = new ModId("darkerdepths");
@@ -52,6 +53,8 @@ public class Consts {
     public static final ModResource COTTON_SEEDS = ETCETERA.registrableItem("cotton_seeds");
 
     public static final ModResource COTTON_FLOWER = ETCETERA.registrableItem("cotton_flower");
+
+    public static final ModResource BERRY_JAM = BnC.resource("berry_jam");
 
     public static final ModResource SEAHORSE_BUCKET = SPAWN.registrableItem("seahorse_bucket");
     public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");
