@@ -1,5 +1,6 @@
 package com.dolt.doltagen.other.events;
 
+import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.consts.AtmItems;
 import com.dolt.doltagen.utils.Consts;
 import net.minecraft.core.component.DataComponents;
@@ -8,10 +9,12 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 
 import java.util.List;
 
+@EventBusSubscriber(modid = Doltagen.MOD_ID)
 public class DoltFoodEvents {
     @SubscribeEvent
     private static void changeDefaultItemProperties(ModifyDefaultComponentsEvent event) {
@@ -31,7 +34,4 @@ public class DoltFoodEvents {
                 item -> DoltFoodUtils.changeNutrition(event, item, 4));
         DoltFoodUtils.changeNutrition(event, Items.GOLDEN_CARROT, 4);
     }
-
-
-
 }
