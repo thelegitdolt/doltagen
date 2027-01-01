@@ -1,6 +1,7 @@
 package com.dolt.doltagen;
 
 import com.dolt.doltagen.core.data.DoltLootModifiersGen;
+import com.dolt.doltagen.core.other.DoltDataUtils;
 import com.dolt.doltagen.core.registry.DoltCriteriaTriggers;
 import com.dolt.doltagen.core.registry.DoltLootConditions;
 import com.dolt.doltagen.core.registry.DoltLootModifiers;
@@ -54,6 +55,9 @@ public class Doltagen {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            DoltDataUtils.registerData();
+        });
     }
 
     private void dataSetup(GatherDataEvent event) {

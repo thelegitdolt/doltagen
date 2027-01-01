@@ -10,6 +10,8 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.Optional;
+
 public class RegUtil {
     public static Item item(ResourceLocation location) {
         if (BuiltInRegistries.ITEM.keySet().contains(location)) {
@@ -79,5 +81,9 @@ public class RegUtil {
 
     public static ResourceLocation blockId(Block block) {
         return BuiltInRegistries.BLOCK.getKey(block);
+    }
+
+    public static Optional<Block> block$(ResourceLocation loc) {
+        return Optional.ofNullable(block(loc));
     }
 }
