@@ -1,6 +1,7 @@
 package com.dolt.doltagen.utils;
 
 import com.dolt.doltagen.data.DummyItemsRegistry;
+import com.dolt.doltagen.data.remolders.DoltRemolders;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
@@ -24,17 +25,20 @@ public class Consts {
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
     public static final ModId CREATE = new ModId("create");
     public static final ModId DARKERDEPTHS = new ModId("darkerdepths");
+    public static final ModId DOLTASTIC_ENCHANTMENTS = new ModId("doltastic_enchantments");
     public static final ModId DUNGEONSDELIGHT = new ModId("dungeonsdelight");
     public static final ModId DYE_DEPOT = new ModId("dye_depot");
     public static final ModId ENVIRONMENTAL = new ModId("environmental");
     public static final ModId ETCETERA = new ModId("etcetera");
     public static final ModId EVERYCOMP = new ModId("everycomp");
     public static final ModId FD = new ModId("farmersdelight");
+    public static final ModId IE = new ModId("immersiveenchanting");
     public static final ModId MINECRAFT = new ModId("minecraft");
     public static final ModId MYNETHERSDELIGHT = new ModId("mynethersdelight");
     public static final ModId NML = new ModId("nomansland");
     public static final ModId JNE = new ModId("netherexp");
     public static final ModId OREGANIZED = new ModId("oreganized");
+    public static final ModId QUARK = new ModId("quark");
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
     public static final ModId SUBTERROUS = new ModId("subterrous");
@@ -54,7 +58,11 @@ public class Consts {
 
     public static final ModResource COTTON_FLOWER = ETCETERA.registrableItem("cotton_flower");
 
-    public static final ModResource BERRY_JAM = BnC.resource("berry_jam");
+    public static final ModResource BERRY_JAM = BnC.resource("sweet_berry_jam");
+    public static final ModResource APPLE_JAM = BnC.resource("apple_jelly");
+
+    public static final ModResource FAIRY_DUST = DOLTASTIC_ENCHANTMENTS.registrableItem("fairy_dust");
+    public static final ModResource ANCIENT_BOOK = IE.registrableItem("ancient_book");
 
     public static final ModResource SEAHORSE_BUCKET = SPAWN.registrableItem("seahorse_bucket");
     public static final ModResource SEAHORSE = SPAWN.registrableEntity("seahorse");

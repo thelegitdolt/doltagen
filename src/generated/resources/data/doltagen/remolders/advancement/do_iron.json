@@ -1,0 +1,9 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "replace",
+    "target": "parent",
+    "value": "minecraft:story/smelt_iron"
+  },
+  "selector": "quark:advancement/content/apply_color_rune"
+}

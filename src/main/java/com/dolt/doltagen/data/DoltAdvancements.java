@@ -4,9 +4,13 @@ import com.dolt.doltagen.Doltagen;
 import com.dolt.doltagen.advancements.BreakBlockTrigger;
 import com.dolt.doltagen.utils.AdvancementKey;
 import com.dolt.doltagen.utils.Consts;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCBlocks;
+import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
 import galena.oreganized.electrum.index.ElectrumItems;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
@@ -38,9 +42,28 @@ public class DoltAdvancements implements AdvancementProvider.AdvancementGenerato
     public static final AdvancementKey OBTAIN_ELECTRUM = new AdvancementKey("mining", "obtain_electrum");
     public static final AdvancementKey SLABRAVE = new AdvancementKey("husbandry", "slabrave");
 
+    public static final AdvancementKey UPGRADE_TOOLS = Consts.MINECRAFT.advancement("story", "upgrade_tools");
+
+    public static final AdvancementKey FIND_IRONLIKE_TOOL = new AdvancementKey("story", "obtain_ironlike_tool");
+    public static final AdvancementKey FIND_WHEAT_SEED = new AdvancementKey("story", "obtain_wheat_seed");
+    public static final AdvancementKey FIND_MECH_PRESS = new AdvancementKey("story", "obtain_mechanical_press");
+
 
     @Override
     public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer, ExistingFileHelper existingFileHelper) {
+        FIND_IRONLIKE_TOOL.goal(FIND_MECH_PRESS.loc(), CCItems.COPPER_PICKAXE)
+                        .addCriterion("iron", InventoryChangeTrigger.TriggerInstance.hasItems(Items.IRON_PICKAXE))
+                        .addCriterion("copper", InventoryChangeTrigger.TriggerInstance.hasItems(CCItems.COPPER_PICKAXE))
+                .requirements(AdvancementRequirements.Strategy.OR).save(consumer, FIND_IRONLIKE_TOOL.str());
+        FIND_MECH_PRESS.goal(UPGRADE_TOOLS.loc(), AllBlocks.MECHANICAL_PRESS)
+                .addCriterion("press", InventoryChangeTrigger.TriggerInstance.hasItems(AllBlocks.MECHANICAL_PRESS))
+                .save(consumer, FIND_MECH_PRESS.str());
+        FIND_WHEAT_SEED.goal(UPGRADE_TOOLS.loc(), Items.WHEAT_SEEDS)
+                .addCriterion("wheat", InventoryChangeTrigger.TriggerInstance.hasItems(Items.WHEAT_SEEDS))
+                .save(consumer, FIND_WHEAT_SEED.str());
+
+
+
         KILL_SEAHORSE_JOCKEY.goal(Consts.MINECRAFT.rl("adventure/root"), Consts.SEAHORSE_BUCKET::item)
                 .addCriterion("kill_john_jockey", KilledTrigger.TriggerInstance.playerKilledEntity(
                         Optional.of(reqRider(reqType(begin(), EntityType.DROWNED), Consts.SEAHORSE).build()),

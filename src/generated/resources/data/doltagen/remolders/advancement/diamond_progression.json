@@ -1,0 +1,15 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "replace",
+    "target": "parent",
+    "value": "minecraft:story/mine_diamond"
+  },
+  "selector": {
+    "type": "names",
+    "config": [
+      "minecraft:advancement/story/follow_ender_eye",
+      "minecraft:advancement/story/form_obsidian"
+    ]
+  }
+}

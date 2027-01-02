@@ -29,6 +29,13 @@ public class DoltRemolders extends RemolderProvider {
         registerAdvancementRemolders(provider);
     }
 
+    public static final AdvancementKey MINE_DIAMOND = Consts.MINECRAFT.advancement("story", "mine_diamond");
+    public static final AdvancementKey SMELT_IRON = Consts.MINECRAFT.advancement("story", "smelt_iron");
+    public static final AdvancementKey FORM_OBSIDIAN = Consts.MINECRAFT.advancement("story", "form_obsidian");
+    public static final AdvancementKey FOLLOW_ENDER_EYE = Consts.MINECRAFT.advancement("story", "follow_ender_eye");
+
+    public static final AdvancementKey APPLY_COLOR_RUNE = Consts.QUARK.advancement("content", "apply_color_rune");
+
     public static final AdvancementKey QUARTZ_LIKES = Consts.SUBTERROUS.advancement("obtain_geode_crystals");
     public static final AdvancementKey ENTER_ROOTWOOD_THICKET = Consts.SUBTERROUS.advancement("enter_rootwood_thicket");
     public static final AdvancementKey ENTER_REDSTONE_CAVES = Consts.SUBTERROUS.advancement("enter_redstone_caves");
@@ -55,19 +62,32 @@ public class DoltRemolders extends RemolderProvider {
         var mining = AdvancementRemolders.replaceParent(DoltAdvancements.MINING_ROOT.loc());
         var tin = AdvancementRemolders.replaceParent(DoltAdvancements.MINE_TIN.loc());
         var lead = AdvancementRemolders.replaceParent(LEAD_TO_DUST.loc());
+        var diamond = AdvancementRemolders.replaceParent(MINE_DIAMOND.loc());
         var electrum = AdvancementRemolders.replaceParent(DoltAdvancements.OBTAIN_ELECTRUM.loc());
         var backpackSlabfish = AdvancementRemolders.replaceParent(BACKPACK_SLABFISH.loc());
+        var iron = AdvancementRemolders.replaceParent(SMELT_IRON.loc());
 
 
         this.advancement("new_mining_tab",
                 QUARTZ_LIKES.loc(), ENTER_DWELLING.loc(), ENTER_ROOTWOOD_THICKET.loc(), ENTER_REDSTONE_CAVES.loc(), CLAD_TOOL.loc(), THROWING_PICK.loc(), OBTAIN_RAW_WOLFRAM.loc(),
                 Consts.CAVERNS_AND_CHASMS.rl("adventure/smelt_copper"),
                 LEAD_TO_DUST.loc(),
+                SMELT_IRON.loc(),
                 Consts.CAVERNS_AND_CHASMS.rl("adventure/copy_music_disc"),
                 Consts.speciesAdv(1, "break_limpet"),
                 Consts.MINECRAFT.rl("nether/obtain_ancient_debris")
-
         ).remolder(mining);
+
+        this.advancement("do_iron",
+                APPLY_COLOR_RUNE.loc()
+        ).remolder(iron);
+
+        this.advancement("diamond_progression",
+                FORM_OBSIDIAN.loc(), FOLLOW_ENDER_EYE.loc()
+        ).remolder(diamond);
+        this.advancement("diamonds_new",
+                MINE_DIAMOND.loc()
+        ).remolder(AdvancementRemolders.replaceParent(DoltAdvancements.FIND_IRONLIKE_TOOL.loc()));
 
         this.advancement("tin_stuff", Consts.CAVERNS_AND_CHASMS.rl("adventure/find_monolith")).remolder(tin);
         this.advancement("lead_stuff", DoltStringUtil.strings(str -> Consts.OREGANIZED.rl("story/" + str),"like_the_romans", "melting_point")).remolder(lead);

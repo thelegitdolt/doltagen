@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/upgrade_tools",
+  "criteria": {
+    "press": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create:mechanical_press"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.doltagen.story.obtain_mechanical_press.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:mechanical_press"
+    },
+    "title": {
+      "translate": "advancements.doltagen.story.obtain_mechanical_press.title"
+    }
+  },
+  "requirements": [
+    [
+      "press"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

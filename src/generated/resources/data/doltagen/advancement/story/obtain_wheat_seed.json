@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/upgrade_tools",
+  "criteria": {
+    "wheat": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wheat_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.doltagen.story.obtain_wheat_seed.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:wheat_seeds"
+    },
+    "title": {
+      "translate": "advancements.doltagen.story.obtain_wheat_seed.title"
+    }
+  },
+  "requirements": [
+    [
+      "wheat"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

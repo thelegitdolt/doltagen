@@ -1,0 +1,44 @@
+{
+  "parent": "doltagen:story/obtain_mechanical_press",
+  "criteria": {
+    "copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "caverns_and_chasms:copper_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "iron": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.doltagen.story.obtain_ironlike_tool.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "caverns_and_chasms:copper_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.doltagen.story.obtain_ironlike_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "iron",
+      "copper"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

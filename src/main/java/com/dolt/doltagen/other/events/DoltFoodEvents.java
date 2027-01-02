@@ -33,10 +33,8 @@ public class DoltFoodEvents {
             }
         }
 
-        tagForEach(Tags.Items.FOODS_COOKED_MEAT, item -> DoltFoodUtils.changeNutrition(event, item, 3));
-        tagForEach(Tags.Items.FOODS_COOKED_FISH, item -> DoltFoodUtils.changeNutrition(event, item, 2));
-
         ifExistChangeNut(event, Consts.BERRY_JAM, 2);
+        ifExistChangeNut(event, Consts.APPLE_JAM, 2);
 
         List.of(AtmItems.ORANGE_SORBET, AtmItems.PASSION_FRUIT_SORBET).forEach(
                 item -> ifExistChangeNut(event, item, 4));

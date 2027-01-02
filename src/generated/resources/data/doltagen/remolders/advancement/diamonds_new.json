@@ -1,0 +1,9 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "replace",
+    "target": "parent",
+    "value": "doltagen:story/obtain_ironlike_tool"
+  },
+  "selector": "minecraft:advancement/story/mine_diamond"
+}
