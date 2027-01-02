@@ -8,8 +8,8 @@
   "selector": {
     "type": "names",
     "config": [
-      "minecraft:advancement/story/form_obsidian",
-      "minecraft:advancement/story/follow_ender_eye"
+      "minecraft:advancement/story/follow_ender_eye",
+      "minecraft:advancement/story/form_obsidian"
     ]
   }
 }

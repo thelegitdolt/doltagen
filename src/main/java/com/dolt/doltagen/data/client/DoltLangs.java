@@ -27,6 +27,7 @@ public class DoltLangs extends LanguageProvider {
 
         remoldedAdvDesc(DoltRemolders.UPGRADE_TOOLS, "Construct your first ever pickaxe with no other pickaxes to make beforehand! Press L for more revelations");
         remoldedAdv(DoltRemolders.MINE_STONE, "Rock & Stone", "Mine a stone block with your bare hands");
+        remoldedAdv(DoltRemolders.STORY_ROOT, "Dolt Modpack How", "A world of pain and suffering awaits!");
         remoldedAdvTitle(DoltRemolders.ELECTRUM_GEAR, "Electrumman Adventures");
         remoldedAdvTitle(DoltRemolders.SMELT_COPPER, "Cop a Feel");
     }
