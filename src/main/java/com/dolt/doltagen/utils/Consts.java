@@ -42,6 +42,7 @@ public class Consts {
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
     public static final ModId SUBTERROUS = new ModId("subterrous");
+    public static final ModId SUPPLEMENTARIES = new ModId("supplementaries");
     public static final ModId WINDSWEPT = new ModId("windswept");
 
     public static final ModResource ALGAL_BLEND = ARCHITECTS_PALETTE.registrableItem("algal_blend");
@@ -111,6 +112,7 @@ public class Consts {
     public static final ModResource GLOW_GRIME = DARKERDEPTHS.registrableItem("glow_grime");
     public static final ModResource FORSAKEN_BRONZE_INGOT = DARKERDEPTHS.registrableItem("forsaken_bronze_ingot");
     public static final ModResource FORSAKEN_BRONZE_SCRAP = DARKERDEPTHS.registrableItem("forsaken_bronze_scrap");
+
 
 
     public static ResourceLocation speciesAdv(int v, String postfix) {

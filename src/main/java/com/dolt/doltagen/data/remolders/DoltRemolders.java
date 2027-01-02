@@ -45,12 +45,14 @@ public class DoltRemolders extends RemolderProvider {
     public static final AdvancementKey THROWING_PICK = Consts.SUBTERROUS.advancement("throw_throwing_pick_above");
 
     public static final AdvancementKey SMELT_COPPER = Consts.CAVERNS_AND_CHASMS.advancement("adventure", "smelt_copper");
+    public static final AdvancementKey UNENCHANTER = Consts.SUPPLEMENTARIES.advancement("story", "unenchanter");
 
     public static final AdvancementKey LEAD_TO_DUST = Consts.OREGANIZED.advancement("story", "lead_to_dust");
     public static final AdvancementKey ELECTRUM_GEAR = Consts.OREGANIZED.advancement("story", "electrum_gear");
     public static final AdvancementKey TERMINAL_VELOCITY = Consts.OREGANIZED.advancement("adventure", "terminal_velocity");
 
     public static final AdvancementKey UPGRADE_TOOLS = Consts.MINECRAFT.advancement("story", "upgrade_tools");
+    public static final AdvancementKey ADVENTURE_ROOT = Consts.MINECRAFT.advancement("adventure", "root");
     public static final AdvancementKey MINE_STONE = Consts.MINECRAFT.advancement("story", "mine_stone");
     public static final AdvancementKey KILL_MOB_NEAR_SCULK_CATALYST = Consts.MINECRAFT.advancement("adventure", "kill_mob_near_sculk_catalyst");
 
@@ -67,6 +69,8 @@ public class DoltRemolders extends RemolderProvider {
         var backpackSlabfish = AdvancementRemolders.replaceParent(BACKPACK_SLABFISH.loc());
         var iron = AdvancementRemolders.replaceParent(SMELT_IRON.loc());
 
+        var adventure = AdvancementRemolders.replaceParent(ADVENTURE_ROOT.loc());
+
 
         this.advancement("new_mining_tab",
                 QUARTZ_LIKES.loc(), ENTER_DWELLING.loc(), ENTER_ROOTWOOD_THICKET.loc(), ENTER_REDSTONE_CAVES.loc(), CLAD_TOOL.loc(), THROWING_PICK.loc(), OBTAIN_RAW_WOLFRAM.loc(),
@@ -77,6 +81,8 @@ public class DoltRemolders extends RemolderProvider {
                 Consts.speciesAdv(1, "break_limpet"),
                 Consts.MINECRAFT.rl("nether/obtain_ancient_debris")
         ).remolder(mining);
+
+        this.advancement("supp/unenchanter", UNENCHANTER.loc()).remolder(adventure);
 
         this.advancement("do_iron",
                 APPLY_COLOR_RUNE.loc()

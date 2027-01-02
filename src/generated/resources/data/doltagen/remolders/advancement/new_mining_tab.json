@@ -8,19 +8,19 @@
   "selector": {
     "type": "names",
     "config": [
-      "subterrous:advancement/enter_redstone_caves",
-      "subterrous:advancement/enter_rootwood_thicket",
-      "subterrous:advancement/obtain_raw_wolfram",
       "species:advancement/species/v1/break_limpet",
-      "subterrous:advancement/throw_throwing_pick_above",
-      "minecraft:advancement/nether/obtain_ancient_debris",
-      "caverns_and_chasms:advancement/adventure/copy_music_disc",
-      "subterrous:advancement/obtain_geode_crystals",
-      "minecraft:advancement/story/smelt_iron",
-      "subterrous:advancement/clad_tool",
-      "subterrous:advancement/enter_dwelling",
+      "subterrous:advancement/obtain_raw_wolfram",
+      "subterrous:advancement/enter_rootwood_thicket",
+      "subterrous:advancement/enter_redstone_caves",
+      "oreganized:advancement/story/lead_to_dust",
       "caverns_and_chasms:advancement/adventure/smelt_copper",
-      "oreganized:advancement/story/lead_to_dust"
+      "subterrous:advancement/enter_dwelling",
+      "subterrous:advancement/clad_tool",
+      "minecraft:advancement/story/smelt_iron",
+      "subterrous:advancement/obtain_geode_crystals",
+      "caverns_and_chasms:advancement/adventure/copy_music_disc",
+      "minecraft:advancement/nether/obtain_ancient_debris",
+      "subterrous:advancement/throw_throwing_pick_above"
     ]
   }
 }
